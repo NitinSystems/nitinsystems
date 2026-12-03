@@ -15,12 +15,12 @@
       subtitle: 'Instant Inbound Lead Capture & Calendar Booking System',
       nodes: [
         { badge: '01 INTAKE', step: '01 Capture', title: 'Website & Ad Forms' },
-        { badge: '02 VERIFY', step: '02 Verify', title: 'Spam & Phone Check' },
-        { badge: '03 SYNC', step: '03 Record Sync', title: 'Instant CRM Deal' },
-        { badge: '04 CALENDAR', step: '04 Booking', title: 'Lock Calendar Slot' },
-        { badge: 'DONE', step: '05 Fast Alert', title: 'Instant Slack / WhatsApp Ping' }
+        { badge: '02 VERIFY', step: '02 Verify', title: 'Spam & Format Check' },
+        { badge: '03 SYNC', step: '03 Record Sync', title: 'CRM Deal Update' },
+        { badge: '04 CALENDAR', step: '04 Booking', title: 'Calendar Slot Check' },
+        { badge: 'DONE', step: '05 Alert', title: 'Slack / Email Notification' }
       ],
-      log: 'Inbound lead captured -> Verified in 118ms -> Synced to CRM -> Calendar slot locked -> Instant team alert dispatched.'
+      log: 'Simulated lead captured -> Fields validated -> Synced to CRM -> Calendar flow triggered -> Team notification dispatched.'
     },
     dedup: {
       label: 'SYSTEM 02: DATABASE & CLEAN SYNC',
@@ -49,17 +49,17 @@
       log: 'Unbooked inquiry identified -> 5-min intelligent delay -> Automated SMS & email sequence sent -> Prospect rebooked on calendar.'
     },
     ai: {
-      label: 'SYSTEM 04: AI LEAD REACTIVATION',
+      label: 'SYSTEM 04: AI JOURNEY RECOVERY',
       color: '#FB923C',
-      subtitle: 'Autonomous Intent Scoring & Cold Pipeline Recovery',
+      subtitle: 'Lifecycle Monitoring & Stalled Pipeline Recovery',
       nodes: [
-        { badge: '01 SCAN', step: '01 Cold Intake', title: 'Cold Contact List' },
-        { badge: '02 AI SCORE', step: '02 Intent Analysis', title: 'AI Intent & Fit Score' },
-        { badge: '03 ROUTE', step: '03 Smart Router', title: 'Hot Buyer vs Nurture' },
-        { badge: '04 CADENCE', step: '04 Auto Nurture', title: 'Personalized Follow-Up' },
-        { badge: 'DONE', step: '05 Rep Brief', title: 'Direct Rep Briefing' }
+        { badge: '01 DETECT', step: '01 Monitor', title: 'Lifecycle Stage Check' },
+        { badge: '02 AI TRIAGE', step: '02 AI Decision', title: 'Context & Strategy Match' },
+        { badge: '03 ROUTE', step: '03 Smart Router', title: 'Recovery vs Escalation' },
+        { badge: '04 ACTION', step: '04 Follow-Up', title: 'Contextual Outreach' },
+        { badge: 'DONE', step: '05 Sync', title: 'Closed-Loop Record Sync' }
       ],
-      log: 'Gemini AI scanned cold contact list -> High buying intent identified (Score: 94/100) -> Personalized angle drafted -> Rep briefed for call.'
+      log: 'Simulated stall detected -> Make AI Agent reviewed lifecycle context -> Selected recovery or escalation path -> Record status synchronized.'
     }
   };
 
@@ -125,7 +125,7 @@
     2: 'Node 02 [VERIFY]: Validates real phone numbers, business email deliverability, and checks 90-day duplicate history.',
     3: 'Node 03 [SYNC]: Patches contact to CRM (HubSpot/GHL) -> Creates deal card -> Tags marketing attribution source.',
     4: 'Node 04 [BOOKING]: Triggers 2-way Google/Outlook calendar lock -> Dispatches instant reminders -> Confirms booking slot.',
-    5: 'Node 05 [ALERT]: Sub-60s Slack / WhatsApp alert pinged lead representative with full context.'
+    5: 'Node 05 [ALERT]: Notification alert dispatched to assigned owner with structured lead context.'
   };
 
   window.inspectNode = function(index) {
@@ -150,7 +150,7 @@
   window.simulateLeadPayload = function() {
     const now = new Date().toTimeString().split(' ')[0];
     const mockId = 'LEAD_' + Math.floor(1000 + Math.random() * 9000);
-    appendTelemetry('<span style="color:#FB923C;font-weight:700;">[' + now + '] [SIMULATED INBOUND LEAD] ' + mockId + ':</span> Verified in 118ms → Deal record created in CRM → Calendar invite & executive briefing dispatched.');
+    appendTelemetry('<span style="color:#FB923C;font-weight:700;">[' + now + '] [SIMULATED INBOUND LEAD] ' + mockId + ':</span> Payload validated -> Record synced to CRM -> Calendar check & notification flow triggered.');
     
     packetPos = 0;
 

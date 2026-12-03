@@ -6,11 +6,10 @@ const SITE_DATA = {
   brand: {
     name: 'Nitin Systems',
     founder: 'Nitin Mishra',
-    role: 'B2B Automation Infrastructure Specialist',
+    role: 'Founder & Automation Systems Specialist',
     email: 'NitinSystems@outlook.com',
     status: 'Operational · Solo-Led Business',
     socials: {
-      beehiiv: 'https://nitinmishra.beehiiv.com/',
       makeAcademy: 'https://www.make.com/en/academy',
       hubspotAcademy: 'https://academy.hubspot.com/'
     }
@@ -81,16 +80,16 @@ const SITE_DATA = {
       id: 'proj-1',
       slug: 'lead-capture-to-booking-system',
       title: 'Lead Capture to Booking System',
-      badge: 'Client Implementation',
+      badge: 'Verified System Build',
       badgeClass: 'badge-emerald',
-      category: 'Client Project',
+      category: 'Booking System',
       isFlagship: true,
-      shortDesc: 'A live system implementation for an active service business connecting website intake forms, SMS/email notifications, and calendar scheduling.',
-      outcome: 'Established structured automated inquiry routing, instant calendar booking confirmation, and pre-meeting reminder sequences.',
+      shortDesc: 'A pre-launch verified intake and booking architecture connecting website forms, automated email confirmations, and 2-way Google Calendar scheduling.',
+      outcome: 'Established structured automated inquiry routing, instant calendar booking confirmation, and pre-meeting email reminder sequences.',
       techStack: ['GoHighLevel', 'Google Calendar', 'Gmail'],
-      pdfUrl: 'projects/lead-capture-system/case-study/lead-capture-booking-system-case-study.pdf',
-      coverImage: 'projects/ai-customer-journey-system/cover-page/featured-project-cover-card-lead recovery-system.png',
-      evidenceType: 'Real Company Implementation'
+      pdfUrl: 'assets/images/case-study/lead-capture/case-study-lead-capture.pdf',
+      coverImage: 'assets/images/case-study/lead-capture/diagram-architecture.png',
+      evidenceType: 'Built & Verified Pre-Launch'
     },
     {
       id: 'proj-2',
@@ -100,26 +99,26 @@ const SITE_DATA = {
       badgeClass: 'badge-cobalt',
       category: 'Portfolio Build',
       isFlagship: false,
-      shortDesc: 'A verified technical portfolio architecture evaluating incoming webhook payloads against an Airtable database to eliminate duplicate CRM records.',
-      outcome: 'Demonstrates real-time hash lookups, record deduplication logic, and clean stage synchronization with CRM pipelines.',
+      shortDesc: 'A documented workflow architecture evaluating incoming webhook payloads against an Airtable database to prevent duplicate CRM records.',
+      outcome: 'Demonstrates email lookup matching, record deduplication logic, and clean stage synchronization with HubSpot CRM.',
       techStack: ['Make.com', 'Airtable', 'HubSpot CRM', 'Webhooks'],
-      pdfUrl: 'projects/lead-intake-system/case-study/systems-that-scale.pdf',
-      coverImage: 'projects/ai-customer-journey-system/cover-page/featured-project-cover-card-lead recovery-system.png',
+      pdfUrl: 'assets/images/case-study/lead-intake/case-study-lead-intake.pdf',
+      coverImage: 'assets/images/og-preview.png',
       evidenceType: 'Portfolio Build'
     },
     {
       id: 'proj-3',
       slug: 'ai-customer-journey-operations-and-recovery-system',
       title: 'AI Customer Journey Operations & Recovery System',
-      badge: 'Portfolio / Experimental',
+      badge: 'Architecture Case Study',
       badgeClass: 'badge-cobalt',
       category: 'Portfolio Architecture',
       isFlagship: false,
-      shortDesc: 'A portfolio architecture exploring how AI-assisted decision logic can monitor lifecycle states, identify recovery opportunities, and route actions across CRM and automation workflows.',
-      outcome: 'Demonstrates 5 interconnected Make.com scenarios, 5 relational Airtable tables, and prompt-driven journey state triage.',
-      techStack: ['Make.com (5 Scenarios)', 'Airtable (5 Sheets)', 'AI Agent'],
-      pdfUrl: 'projects/ai-customer-journey-system/case-study/ai-customer-journey-operations-&-recovery-system.pdf',
-      coverImage: 'projects/ai-customer-journey-system/cover-page/featured-project-cover-card-lead recovery-system.png',
+      shortDesc: 'A conceptual 7-scenario automation architecture exploring how AI-assisted decision logic monitors lifecycle states, detects stalled journeys, and triggers recovery or escalation actions.',
+      outcome: 'Demonstrates 7 interconnected Make.com scenarios, 5 relational Airtable tables, and closed-loop journey state tracking.',
+      techStack: ['Make.com (7 Scenarios)', 'Airtable (5 Tables)', 'Make AI Agents'],
+      pdfUrl: 'assets/images/case-study/ai-journey/case-study-whitepaper.pdf',
+      coverImage: 'assets/images/case-study/ai-journey/diagram-operational.png',
       evidenceType: 'Concept / Architecture'
     }
   ],
@@ -191,7 +190,7 @@ const SITE_DATA = {
     {
       id: 'cred-8',
       title: 'AI Capabilities & Limitations Certification',
-      issuer: 'Anthropic / Foundation AI',
+      issuer: 'ACCENTURE',
       date: 'Verified Active',
       image: 'assets/certifications/ai-capabilites-and-limitation.png',
       badgeCode: 'AI-CAPABILITIES-LIMITATIONS',
@@ -202,28 +201,38 @@ const SITE_DATA = {
   faqs: [
     {
       id: 'faq-1',
-      question: 'What types of systems do you build?',
-      answer: 'I specialize in end-to-end B2B operational infrastructure: lead capture and instant triage pipelines, automated CRM lifecycle stage transitions, calendar booking & intake workflows, AI-assisted lead scoring, and automated client onboarding handoffs.'
+      question: 'What types of businesses do you work with?',
+      answer: 'I primarily focus on B2B agencies, boutique consultancies and growing service businesses that need better processes for handling enquiries, organising CRM data, managing bookings and automating repetitive operations.'
     },
     {
       id: 'faq-2',
-      question: 'Do you build from scratch or improve our existing tools?',
-      answer: 'Both. Most clients already pay for tools like HubSpot, Make, Zapier, GoHighLevel, or Airtable that are only 30% utilized or configured inefficiently. I perform a deep-dive audit to clean up and connect your existing tech stack first, only introducing new tools when strictly necessary.'
+      question: 'What types of systems can you build?',
+      answer: 'Depending on the business requirement, projects can include lead capture, qualification workflows, CRM organisation, duplicate verification, appointment booking, calendar integrations, automated follow-up sequences and selected AI-assisted workflows.'
     },
     {
       id: 'faq-3',
-      question: 'Which platforms and automation stacks do you support?',
-      answer: 'My core ecosystem includes GoHighLevel, Make.com, Airtable, Zapier, and HubSpot CRM. I integrate AI reasoning agents with Google AI Studio, NotebookLM, and OpenAI, connecting external software via custom REST API webhooks.'
+      question: 'Which tools and platforms do you work with?',
+      answer: 'My practical automation work includes GoHighLevel and Make.com, along with tools such as Airtable, HubSpot CRM, Zapier, Google Workspace, webhooks and application integrations. The actual stack depends on the project.'
     },
     {
       id: 'faq-4',
-      question: 'What does a typical best-fit client look like?',
-      answer: 'B2B service businesses, agencies, consulting firms, and high-ticket service providers doing $10k–$100k+/month with existing lead flow who are suffering from manual follow-up delays, unorganized CRM pipelines, or dropped leads due to fragmented processes.'
+      question: 'Do you personally handle the implementation?',
+      answer: 'Yes. Nitin Systems is founder-led. I personally handle the project understanding, workflow design, configuration, testing and documentation rather than passing the implementation to an undisclosed junior team.'
     },
     {
       id: 'faq-5',
-      question: 'How do we plan, scope, and test the implementation?',
-      answer: 'Every project starts with a 15-minute diagnostic audit. We then map out a visual system schematic before writing a single automation module. Once built, every scenario undergoes rigorous stress testing for edge-case errors before live handoff accompanied by complete Loom video documentation.'
+      question: 'Can you work with my existing CRM and applications?',
+      answer: 'In many cases, yes. The first step is to understand your existing applications, their integration capabilities and the operational requirements. I recommend changing tools only when there is a clear reason.'
+    },
+    {
+      id: 'faq-6',
+      question: 'Do you provide documentation and handoff?',
+      answer: 'Yes. The delivery process includes appropriate workflow documentation and an explanation of how the implemented system works. The exact documentation and handoff scope is agreed according to the project.'
+    },
+    {
+      id: 'faq-7',
+      question: 'How does a project begin?',
+      answer: 'Start by sharing the operational problem, the tools you currently use and what you want to improve. I review the requirements and discuss whether the work is suitable for Nitin Systems before defining the project scope.'
     }
   ]
 };

@@ -17,7 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isAboutPage) renderCredentials('creds-grid', null);
   }
 
-  if (typeof renderFAQ === 'function') renderFAQ();
+  // Preserve pre-rendered HTML FAQs when already present in the DOM
+  const faqEl = document.getElementById('faq-accordion') || document.getElementById('faq-list');
+  if (typeof renderFAQ === 'function' && faqEl && faqEl.children.length === 0) renderFAQ();
   if (typeof initPdfTriggers === 'function') initPdfTriggers();
 
   // 3. Initialize Staggered Wave Scroll Reveals

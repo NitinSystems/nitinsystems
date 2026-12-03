@@ -50,6 +50,7 @@ if (typeof window !== 'undefined' && window.location) {
 }
 
 function initSmoothScroll() {
+  if (window.__lenisInitialized) return;
   if (typeof Lenis === 'undefined') {
     document.documentElement.style.scrollBehavior = 'smooth';
     return;
@@ -60,6 +61,7 @@ function initSmoothScroll() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (isTouch || prefersReduced) return;
 
+  window.__lenisInitialized = true;
   const lenis = new Lenis({
     duration: 1.15,
     wheelMultiplier: 1.0,
@@ -68,6 +70,7 @@ function initSmoothScroll() {
     smoothWheel: true,
     smoothTouch: false
   });
+  window.__lenis = lenis;
 
   function raf(time) {
     lenis.raf(time);
@@ -140,8 +143,10 @@ function initWaveScrollReveals() {
 }
 
 function initScrollNavbar() {
+  if (window.__scrollNavbarInitialized) return;
   const navbarInner = document.getElementById('navbar-inner');
   if (!navbarInner) return;
+  window.__scrollNavbarInitialized = true;
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 20) {
@@ -179,6 +184,7 @@ function initSpotlightCards() {
 
 function initAccordions() {
   document.querySelectorAll('.accordion-btn').forEach(btn => {
+    if (btn.hasAttribute('onclick')) return;
     btn.addEventListener('click', () => {
       const item = btn.closest('.accordion-item');
       if (!item) return;
@@ -497,7 +503,7 @@ async function handleAuditSubmit(e) {
     event: 'audit_form_submission',
     idempotency_key: idempotencyKey,
     submitted_at: new Date().toISOString(),
-    source_page: window.location.href || 'https://nitinsystems.com/audit',
+    source_page: window.location.href || 'https://www.nitinsystems.com/audit',
     lead_data: {
       project_type: projectType,
       service_interest: service,
@@ -507,21 +513,20 @@ async function handleAuditSubmit(e) {
       industry_type: industry,
       current_tech_stack: techStack,
       operational_bottleneck: bottleneck,
-      system_security_check: '',
-      origin_token: 'ns_enterprise_secure_token_2026'
+      system_security_check: honeypot?.value?.trim() || ''
     }
   };
 
-  const WEBHOOK_URL = 'https://hook.eu1.make.com/3ydi2fjlxni7qlpdtut2r8phkqinyizp';
+  const LEAD_PROXY_URL = '/api/lead';
 
-  // 4-Second Timeout Guard with AbortController
+  // 8-Second Timeout Guard with AbortController
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 4000);
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-    let isSuccess = false;
+  let isSuccess = false;
 
   try {
-    const res = await fetch(WEBHOOK_URL, {
+    const res = await fetch(LEAD_PROXY_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -541,29 +546,7 @@ async function handleAuditSubmit(e) {
     clearTimeout(timeoutId);
     if (isSuccess) {
       try { localStorage.removeItem('nitin_pending_lead'); } catch(e) {}
-
-      // Unified GA4 Lead Tracking with Atomic Navigation Guard
-      let hasNavigated = false;
-      const navigateToThankYou = function() {
-        if (!hasNavigated) {
-          hasNavigated = true;
-          window.location.href = '/thank-you';
-        }
-      };
-
-      window.dataLayer = window.dataLayer || [];
-      if (!window.__auditLeadPushed) {
-        window.__auditLeadPushed = true;
-        window.dataLayer.push({ 
-          event: 'lead_capture_success',
-          lead_source: 'audit_form',
-          eventCallback: navigateToThankYou,
-          eventTimeout: 1000
-        });
-      }
-
-      // Fallback timer ensures visitor navigation if GTM is blocked or delayed
-      setTimeout(navigateToThankYou, 1000);
+      window.location.href = '/thank-you';
     } else {
       // Offline-Resilient Lead Queue & Email Failover Guard
       try {
@@ -741,8 +724,10 @@ if (document.readyState === 'loading') {
 
 // Hardware-accelerated Top Scroll Progress Bar
 function initScrollProgressBar() {
+  if (window.__scrollProgressBarInitialized) return;
   const bar = document.getElementById('scroll-progress-bar');
   if (!bar) return;
+  window.__scrollProgressBarInitialized = true;
   
   const updateProgress = () => {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;

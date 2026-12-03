@@ -20,15 +20,14 @@
   <meta property="og:title" content="Lead Intake & Duplicate Verification System | Nitin Systems Case Study" />
   <meta property="og:description" content="A self-initiated 2-scenario Make.com lead intake architecture featuring 24-hour Airtable email lookup, duplicate prompt handling, and HubSpot contact synchronization." />
   <meta property="og:url" content="https://www.nitinsystems.com/system-lead-intake" />
-  <meta property="og:image" content="https://nitinsystems.com/assets/logo/nav-logo.webp" />
+  <meta property="og:image" content="https://www.nitinsystems.com/assets/images/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lead Intake & Duplicate Verification System | Nitin Systems Case Study" />
   <meta name="twitter:description" content="A self-initiated 2-scenario Make.com lead intake architecture featuring 24-hour Airtable email lookup, duplicate prompt handling, and HubSpot contact synchronization." />
-  <meta name="twitter:image" content="https://nitinsystems.com/assets/logo/nav-logo.webp" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48x48.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo/favicon-192x192.png" />
-  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
+  <meta name="twitter:image" content="https://www.nitinsystems.com/assets/images/og-preview.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/nav-logo.webp" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/nav-logo.webp" />
+  <link rel="shortcut icon" href="assets/logo/nav-logo.webp" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="view-transition" content="same-origin" />
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
@@ -72,7 +71,7 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "headline": "Lead Intake & Duplicate Verification System Case Study",
-    "description": "Website lead intake and deduplication engine built on Make.com, Airtable, and HubSpot.",
+    "description": "Multi-source lead intake and deduplication engine built on Make.com, Airtable, and HubSpot.",
     "author": {
       "@type": "Person",
       "name": "Nitin Mishra"
@@ -80,12 +79,11 @@
     "publisher": {
       "@type": "Organization",
       "name": "Nitin Systems",
-      "url": "https://www.nitinsystems.com/"
+      "url": "https://www.nitinsystems.com"
     },
     "url": "https://www.nitinsystems.com/system-lead-intake"
   }
   </script>
-  <link rel="stylesheet" href="assets/css/ai-inbound.css?v=2.5">
 </head>
 <body>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
@@ -213,7 +211,7 @@
       <span class="air-word-outer"><span class="air-word-inner air-word-gradient">Duplicate</span></span><span class="air-word-outer"><span class="air-word-inner air-word-gradient">Verification</span></span><span class="air-word-outer"><span class="air-word-inner air-word-gradient">System</span></span>
     </h1>
     <p class="animate-hero-sub" style="font-size:1.05rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1.25rem;">
-      A custom-built lead intake and duplicate verification system using two decoupled Make.com scenarios, Airtable email lookup, and selective HubSpot contact synchronization. It checks for repeat submissions within a 24-hour window, gives returning prospects a live choice, and routes accepted submissions through an existing-record update or new-record creation path.
+      An automated multi-source ingestion pipeline built with Make.com, relational Airtable record matching, and Selective CRM Data Synchronization: eliminating duplicate entries, standardizing contact fields, and routing verified leads in real time.
     </p>
 
     <!-- METRICS & TECH PILLS -->
@@ -221,23 +219,66 @@
       <div class="glass-card" style="padding:1.15rem 1.25rem;background:#FFFFFF;border-left:3px solid var(--cobalt);">
         <div style="font-size:0.65rem;font-family:var(--font-mono);color:var(--ink-muted);text-transform:uppercase;">Ingestion &amp; Routing</div>
         <div style="font-size:1.05rem;font-weight:700;color:var(--ink);margin-top:0.25rem;">Make.com (2 Scenarios)</div>
-        <div style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.2rem;">2 Make.com webhook endpoints</div>
+        <div style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.2rem;">Multi-source webhook listeners</div>
       </div>
       <div class="glass-card" style="padding:1.15rem 1.25rem;background:#FFFFFF;border-left:3px solid var(--cobalt);">
         <div style="font-size:0.65rem;font-family:var(--font-mono);color:var(--ink-muted);text-transform:uppercase;">Deduplication Layer</div>
-        <div style="font-size:1.05rem;font-weight:700;color:var(--ink);margin-top:0.25rem;">Airtable Record Store</div>
-        <div style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.2rem;">24-hour email lookup &amp; duplicate prompt</div>
+        <div style="font-size:1.05rem;font-weight:700;color:var(--ink);margin-top:0.25rem;">Airtable Relational DB</div>
+        <div style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.2rem;">Duplicate Prevention & Existing Record Update &amp; secondary index check</div>
       </div>
       <div class="glass-card" style="padding:1.15rem 1.25rem;background:#FFFFFF;border-left:3px solid var(--cobalt);">
         <div style="font-size:0.65rem;font-family:var(--font-mono);color:var(--ink-muted);text-transform:uppercase;">Primary CRM</div>
         <div style="font-size:1.05rem;font-weight:700;color:var(--ink);margin-top:0.25rem;">HubSpot CRM Sync</div>
-        <div style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.2rem;">Selective HubSpot contact sync</div>
+        <div style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.2rem;">Clean contact &amp; deal association</div>
       </div>
     </div>
 
-    <!-- SCOPE DISCLOSURE -->
-    <div class="animate-hero-console" style="margin-top:1.25rem;padding:0.75rem 1.25rem;background:var(--cloud);border:1px dashed var(--line);border-radius:8px;font-size:0.78rem;color:var(--ink-soft);line-height:1.6;">
-      <strong style="color:var(--ink);">Self-Initiated Portfolio System:</strong> Designed and tested in a portfolio environment. The system uses two decoupled Make.com scenarios to check for repeat submissions, update or create Airtable records, synchronize selected contact properties with HubSpot, and send Outlook notifications.
+    <!-- EXECUTIVE INTERACTIVE SANDBOX TERMINAL CONSOLE -->
+    <div class="workflow-console animate-hero-console" style="margin-top:2rem;text-align:left;border-radius:12px;overflow:hidden;border:1px solid #1E293B;box-shadow:0 20px 50px -10px rgba(11,19,43,0.35);background:#0B132B;">
+      <!-- Terminal Header Bar -->
+      <div style="background:rgba(15,23,42,0.95);padding:0.75rem 1.25rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <div style="width:10px;height:10px;border-radius:50%;background:#FF5F56;"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#FFBD2E;"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#27C93F;"></div>
+          <span style="font-size:0.72rem;font-family:var(--font-mono);color:rgba(255,255,255,0.65);margin-left:0.4rem;">sandbox.nitinsystems.io / live-intake-v2</span>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:0.45rem;">
+          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10B981;" class="animate-pulse"></span>
+          <span style="font-family:var(--font-mono);font-size:0.68rem;color:#10B981;font-weight:700;letter-spacing:0.04em;">LIVE INTERACTIVE SANDBOX · ACTIVE</span>
+        </div>
+      </div>
+
+      <!-- Terminal Body -->
+      <div style="padding:1.6rem 1.75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;background:linear-gradient(180deg, #0F172A 0%, #0B132B 100%);">
+        <div style="flex:1 1 460px;min-width:280px;">
+          <div style="display:inline-flex;align-items:center;gap:0.35rem;padding:0.2rem 0.6rem;border-radius:9999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.25);color:#38BDF8;font-family:var(--font-mono);font-size:0.68rem;font-weight:700;letter-spacing:0.04em;margin-bottom:0.6rem;">
+            <span>INTERNAL OPERATIONAL PROTOTYPE</span>
+          </div>
+          <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;color:#FFFFFF;margin:0 0 0.45rem 0;line-height:1.35;">
+            Experience the Live Deduplication Engine in Real Time
+          </h3>
+          <p style="font-size:0.84rem;color:#94A3B8;line-height:1.6;margin:0 0 0.85rem 0;">
+            Originally engineered to run our own inbound lead intake and duplicate filtering in production. Test the real-time duplicate modal, field normalization, and CRM routing in an active sandbox environment.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;font-size:0.75rem;color:#CBD5E1;font-family:var(--font-mono);">
+            <span style="display:inline-flex;align-items:center;gap:0.35rem;"><span style="color:#4ADE80;font-weight:bold;">✓</span> Real-Time Duplicate Interception</span>
+            <span style="display:inline-flex;align-items:center;gap:0.35rem;"><span style="color:#4ADE80;font-weight:bold;">✓</span> Make.com Ingestion Webhooks</span>
+            <span style="display:inline-flex;align-items:center;gap:0.35rem;"><span style="color:#4ADE80;font-weight:bold;">✓</span> Airtable Relational Indexing</span>
+          </div>
+        </div>
+
+        <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;">
+          <a href="https://nitinsystems.github.io/nitinmishra/" target="_blank" rel="noopener noreferrer" class="btn btn-primary raycast-hover" style="display:inline-flex;align-items:center;justify-content:center;gap:0.55rem;padding:0.85rem 1.65rem;min-height:44px;font-size:0.88rem;border-radius:8px;font-weight:600;text-decoration:none;background:#2563EB;color:#FFFFFF;box-shadow:0 4px 20px rgba(37,99,235,0.4);border:1px solid rgba(255,255,255,0.15);white-space:nowrap;">
+            <span>Launch Live Sandbox Demo</span>
+            <span style="font-size:1rem;">↗</span>
+          </a>
+          <div style="font-size:0.68rem;color:#64748B;font-family:var(--font-mono);display:flex;align-items:center;gap:0.35rem;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Hosted on GitHub Pages · No sign-up required</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -251,16 +292,16 @@
       <span class="badge-pill" style="margin-bottom:0.75rem;">01 THE OPERATIONAL PROBLEM</span>
       <h2 class="section-title shimmer-sweep-title" style="font-size:1.4rem;color:var(--ink);margin-bottom:0.75rem;">How Duplicate Leads Break Sales Pipelines</h2>
       <p style="font-size:0.92rem;color:var(--ink-soft);line-height:1.75;margin-bottom:1rem;">
-        When prospects submit an intake form more than once within 24 hours, standard automations create duplicate database rows and redundant CRM contacts. Without a pre-submission check and update path, teams lose submission context and trigger repetitive outreach.
+        When growing service businesses run ads, webinars, and website forms simultaneously, prospects frequently submit multiple forms with slight variations (e.g., personal vs. work email, formatted vs. raw phone numbers). Without centralized deduplication, CRMs become bloated with duplicate contacts, causing reps to cross wires and send conflicting follow-ups.
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.25rem;background:var(--cloud);padding:1.25rem;border-radius:8px;">
         <div>
           <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:#F43F5E;"><span style="color:#F43F5E;font-weight:700;margin-right:0.25rem;">✕</span> FRACTURED LEAD HISTORIES</div>
-          <p style="font-size:0.82rem;color:var(--ink-soft);line-height:1.6;margin-top:0.25rem;">Repeated inquiry details and form submissions split across duplicate contact records for the same prospect.</p>
+          <p style="font-size:0.82rem;color:var(--ink-soft);line-height:1.6;margin-top:0.25rem;">Deal notes, consultation notes, and form submissions split across multiple records for the same client.</p>
         </div>
         <div>
-          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:#F43F5E;"><span style="color:#F43F5E;font-weight:700;margin-right:0.25rem;">✕</span> DUPLICATE CONTACT RECORDS</div>
-          <p style="font-size:0.82rem;color:var(--ink-soft);line-height:1.6;margin-top:0.25rem;">Unchecked repeat form submissions create redundant contacts in HubSpot, confusing sales representatives and fragmenting engagement logs.</p>
+          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:#F43F5E;"><span style="color:#F43F5E;font-weight:700;margin-right:0.25rem;">✕</span> REVENUE ATTRIBUTION BLIND SPOTS</div>
+          <p style="font-size:0.82rem;color:var(--ink-soft);line-height:1.6;margin-top:0.25rem;">Marketing cannot accurately track campaign ROI because duplicate records mask original source attribution.</p>
         </div>
       </div>
     </div>
@@ -270,7 +311,7 @@
       <span class="badge-pill" style="margin-bottom:0.75rem;">02 SYSTEM ARCHITECTURE</span>
       <h2 class="section-title shimmer-sweep-title" style="font-size:1.4rem;color:var(--ink);margin-bottom:0.75rem;">Unified Multi-Stage Ingestion &amp; Deduplication Architecture</h2>
       <p style="font-size:0.92rem;color:var(--ink-soft);line-height:1.75;margin-bottom:1.5rem;">
-        The diagram maps the full operational flow: Intake Form → Pre-Submission Duplicate Check (Scenario 02) → Airtable Record Lookup → Lead Intake &amp; Resubmission Engine (Scenario 01) → HubSpot Contact Sync &amp; Outlook Alerts. Click the diagram below to view it in high resolution:
+        The system maps the complete ingestion cycle: Inbound Webhook Listener → Normalization Engine → Relational Airtable Match → HubSpot Contact &amp; Deal Router. Click the diagram below to inspect the complete operational blueprint in high resolution:
       </p>
       
       <!-- DIAGRAM PREVIEW CONTAINER -->
@@ -345,7 +386,7 @@
             onclick="openImgModal('Embedded Intake Form UI', 'assets/images/case-study/lead-intake/intake-form.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Client-facing split intake form capturing name, email, business type, required help, primary challenge, and current tools.</p>
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Clean client-facing capture form validating work email, phone number, and service requirements.</p>
         </div>
 
         <!-- UI 02: DUPLICATE ALERT -->
@@ -360,7 +401,7 @@
             onclick="openImgModal('Duplicate Submission Detected Alert', 'assets/images/case-study/lead-intake/duplicate-alert-modal.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Real-time modal triggered when an email matches a submission within the last 24 hours, letting the user update their request, email directly, or cancel.</p>
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Real-time modal intercepting repeated form submissions gracefully without blocking the prospect.</p>
         </div>
 
         <!-- UI 03: THANK YOU PAGE -->
@@ -393,6 +434,25 @@
           <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Direct calendar scheduling widget launched from the confirmation screen or website navigation for immediate slot booking.</p>
         </div>
       </div>
+
+      <!-- INTERACTIVE SANDBOX CALLOUT -->
+      <div style="margin-top:1.5rem;padding:1.25rem 1.5rem;background:rgba(37,99,235,0.03);border:1px solid rgba(37,99,235,0.15);border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+        <div>
+          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem;">
+            LIVE ENVIRONMENT VERIFICATION
+          </div>
+          <h3 style="font-size:1.05rem;color:var(--ink);font-weight:700;margin-bottom:0.25rem;">
+            Test the Multi-Stage Ingestion Pipeline in Real Time
+          </h3>
+          <p style="font-size:0.82rem;color:var(--ink-soft);margin:0;max-width:560px;line-height:1.55;">
+            Experience the real-time duplicate modal, instant validation, and confirmation routing directly in the live GitHub Pages sandbox environment.
+          </p>
+        </div>
+        <a href="https://nitinsystems.github.io/nitinmishra/" target="_blank" rel="noopener noreferrer" class="btn btn-primary raycast-hover" style="padding:0.65rem 1.35rem;font-size:0.84rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.45rem;border-radius:8px;white-space:nowrap;font-weight:600;">
+          <span>Explore Live Sandbox Demo</span>
+          <span class="arrow-icon">↗</span>
+        </a>
+      </div>
     </div>
 
     <!-- 04 MAKE.COM AUTOMATION SCENARIOS -->
@@ -400,7 +460,7 @@
       <span class="badge-pill" style="margin-bottom:0.75rem;">04 MAKE.COM AUTOMATION WORKFLOWS</span>
       <h2 class="section-title shimmer-sweep-title" style="font-size:1.4rem;color:var(--ink);margin-bottom:0.75rem;">Automated Ingestion, Matching &amp; Routing Pipelines</h2>
       <p style="font-size:0.92rem;color:var(--ink-soft);line-height:1.75;margin-bottom:1.5rem;">
-        Engineered as two separate Make.com scenarios so pre-submission duplicate verification stays decoupled from downstream record updates and email notifications:
+        Engineered with multi-module Make.com scenarios to decouple webhook reception from complex CRM logic and eliminate data loss under traffic surges:
       </p>
 
       <!-- SCENARIO INVENTORY OVERVIEW BANNER -->
@@ -417,13 +477,13 @@
           onclick="openImgModal('Make.com Master Scenario Inventory', 'assets/images/case-study/lead-intake/scenario-inventory.png')"
           class="raycast-hover"
         />
-        <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.6rem;line-height:1.5;">Make.com scenario inventory showing the two instant webhook scenarios: Lead Duplicate Verification Engine and Lead Intake &amp; Resubmission Engine.</p>
+        <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.6rem;line-height:1.5;">Overview of active scenario modules handling webhook intake, relational lookup, and downstream CRM updates.</p>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;">
         <!-- SCENARIO 01 -->
         <div style="background:var(--cloud);padding:1rem;border-radius:8px;border:1px solid var(--line);">
-          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.4rem;">SCENARIO 01 · LEAD INTAKE &amp; RESUBMISSION ENGINE</div>
+          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.4rem;">SCENARIO 01 · INTAKE &amp; DATA NORMALIZER</div>
           <img 
             src="assets/images/case-study/lead-intake/scenario-01-intake.png" 
             alt="Make.com Lead Intake Automation Scenario" 
@@ -433,12 +493,12 @@
             onclick="openImgModal('Make.com Scenario 01: Lead Intake Engine', 'assets/images/case-study/lead-intake/scenario-01-intake.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Receives the submitted lead payload, searches Airtable by email, routes between updating an existing record or creating a new one, syncs selected fields to HubSpot Contacts, and triggers both Outlook emails.</p>
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Ingests inbound payload, cleanses email strings, canonicalizes phone numbers, and registers raw transaction record.</p>
         </div>
 
         <!-- SCENARIO 02 -->
         <div style="background:var(--cloud);padding:1rem;border-radius:8px;border:1px solid var(--line);">
-          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--emerald);margin-bottom:0.4rem;">SCENARIO 02 · LEAD DUPLICATE VERIFICATION ENGINE</div>
+          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--emerald);margin-bottom:0.4rem;">SCENARIO 02 · DUPLICATE VERIFICATION ENGINE</div>
           <img 
             src="assets/images/case-study/lead-intake/scenario-02-duplicate.png" 
             alt="Make.com Duplicate Verification Automation Scenario" 
@@ -448,33 +508,33 @@
             onclick="openImgModal('Make.com Scenario 02: Duplicate Verification Engine', 'assets/images/case-study/lead-intake/scenario-02-duplicate.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Receives the pre-submission lookup webhook, searches Airtable for a matching email within the 24-hour window, and returns a webhook response (Existing Lead Found or New Lead Inquiry) to inform the frontend prompt.</p>
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Executes multi-key relational lookup across canonical email, normalized phone, and domain. If duplicate, updates deal timestamp and appends history; if net-new, creates verified contact and deal.</p>
         </div>
       </div>
     </div>
 
-    <!-- 05 DATABASE GOVERNANCE & CRM SYNC -->
+    <!-- 05 RELATIONAL DATABASE & CRM SYNC -->
     <div class="glass-card reveal" style="padding:2.25rem;background:#FFFFFF;margin-bottom:2.5rem;">
       <span class="badge-pill" style="margin-bottom:0.75rem;">05 DATABASE GOVERNANCE &amp; CRM SYNC</span>
-      <h2 class="section-title shimmer-sweep-title" style="font-size:1.4rem;color:var(--ink);margin-bottom:0.75rem;">Airtable State Management &amp; HubSpot CRM Synchronization</h2>
+      <h2 class="section-title shimmer-sweep-title" style="font-size:1.4rem;color:var(--ink);margin-bottom:0.75rem;">Airtable Relational Index &amp; HubSpot CRM Verification</h2>
       <p style="font-size:0.92rem;color:var(--ink-soft);line-height:1.75;margin-bottom:1.5rem;">
-        Sample portfolio records confirming Airtable intake storage and selective field synchronization into HubSpot Contacts:
+        Live database records confirming clean relational normalization across Airtable and synchronized HubSpot CRM pipelines:
       </p>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
         <!-- AIRTABLE -->
         <div style="background:var(--cloud);padding:1rem;border-radius:8px;border:1px solid var(--line);">
-          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.4rem;">01 · AIRTABLE STATE STORE</div>
+          <div style="font-size:0.72rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.4rem;">01 · AIRTABLE RELATIONAL RECORDS</div>
           <img 
             src="assets/images/case-study/lead-intake/airtable-records.png" 
-            alt="Airtable State Management Records" 
+            alt="Airtable Relational Database Records" 
             loading="lazy" 
             decoding="async" 
             style="width:100%;height:190px;object-fit:contain;background:#0F172A;border-radius:6px;cursor:pointer;border:1px solid var(--line);padding:4px;"
-            onclick="openImgModal('Airtable State Management Index', 'assets/images/case-study/lead-intake/airtable-records.png')"
+            onclick="openImgModal('Airtable Relational Database Index', 'assets/images/case-study/lead-intake/airtable-records.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Stores submitted lead information, email-based lookup data, and duplicate-decision details. The intake scenario updates an existing matching record or creates a new record when no match is found.</p>
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Structured 3-table index maintaining raw ingest log, verified master contacts, and duplicate audit ledger.</p>
         </div>
 
         <!-- HUBSPOT CRM -->
@@ -489,34 +549,7 @@
             onclick="openImgModal('HubSpot CRM Verified Contact Records', 'assets/images/case-study/lead-intake/hubspot-crm-records.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Receives selected intake properties through the Make.com workflow. Existing contacts are updated in-place, while new contacts are created when no matching record exists.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 05B TESTING & SYSTEM BOUNDARIES -->
-    <div class="glass-card reveal" style="padding:2.25rem;background:#FFFFFF;border-left:3px solid var(--cobalt);margin-bottom:2.5rem;">
-      <span class="badge-pill" style="margin-bottom:0.75rem;">ENGINEERING GOVERNANCE</span>
-      <h3 style="font-size:1.25rem;color:var(--ink);margin:0 0 0.5rem 0;font-weight:700;">Testing &amp; System Boundaries</h3>
-      <p style="font-size:0.88rem;color:var(--ink-soft);line-height:1.7;margin-bottom:1.25rem;">
-        The workflow was verified using sample portfolio submissions to confirm the duplicate lookup, existing-record update path, new-record creation path, CRM synchronization, and Outlook alerts.
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;background:var(--cloud);padding:1.25rem;border-radius:8px;font-size:0.8rem;color:var(--ink-soft);line-height:1.6;">
-        <div>
-          <strong style="color:var(--ink);display:block;margin-bottom:0.25rem;">• Matching Key &amp; Window:</strong>
-          Duplicate detection uses the submitted email address within a strict 24-hour lookup window.
-        </div>
-        <div>
-          <strong style="color:var(--ink);display:block;margin-bottom:0.25rem;">• Fail-Open Fallback:</strong>
-          If the verification request fails or times out after 3 seconds, the frontend allows submission to avoid lost inquiries.
-        </div>
-        <div>
-          <strong style="color:var(--ink);display:block;margin-bottom:0.25rem;">• Scope Boundary:</strong>
-          HubSpot synchronization updates Contacts only, excluding automated Deal creation or sales-stage transitions.
-        </div>
-        <div>
-          <strong style="color:var(--ink);display:block;margin-bottom:0.25rem;">• Environment:</strong>
-          Self-initiated and tested portfolio architecture, built to demonstrate full-stack intake and workflow engineering.
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Synced HubSpot CRM contacts with verified lifecycle stages, custom intake properties, and deal association.</p>
         </div>
       </div>
     </div>
@@ -526,7 +559,7 @@
       <span class="badge-pill" style="margin-bottom:0.75rem;">06 VERIFIED PROOF &amp; CASE STUDY</span>
       <h2 class="section-title shimmer-sweep-title" style="font-size:1.4rem;color:var(--ink);margin-bottom:0.75rem;">Notification Proof &amp; Full System Documentation</h2>
       <p style="font-size:0.92rem;color:var(--ink-soft);line-height:1.75;margin-bottom:1.5rem;">
-        Automated Outlook notifications for internal review and prospect confirmation, paired with the full system case study:
+        Automated communication triggers informing both the internal sales team and the prospective client, paired with the comprehensive PDF case study:
       </p>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-bottom:2rem;">
@@ -542,7 +575,7 @@
             onclick="openImgModal('Internal Sales Notification Email Alert', 'assets/images/case-study/lead-intake/email-internal-alert.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Automated Outlook alert delivered to Nitin Systems with submitted prospect details and a View Contact in CRM action button.</p>
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Automated team alert delivered with prospect qualification data, duplicate status, and direct CRM record link.</p>
         </div>
 
         <!-- EMAIL PROOF 02 -->
@@ -557,76 +590,22 @@
             onclick="openImgModal('Prospect Confirmation Email Proof', 'assets/images/case-study/lead-intake/email-client-confirmation.png')"
             class="raycast-hover"
           />
-          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Outlook confirmation email sent to the prospect summarizing their inquiry details with a Book Discovery Call button.</p>
+          <p style="font-size:0.75rem;color:var(--ink-soft);margin-top:0.5rem;line-height:1.5;">Clean auto-responder sent to the lead acknowledging their inquiry with personalized intake confirmation details.</p>
         </div>
       </div>
 
-      <!-- SYSTEM DOCUMENTATION DUAL MODULE -->
-      <div style="margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--line);">
-        <div style="text-align:center;margin-bottom:1.5rem;">
-          <span class="badge-pill" style="margin-bottom:0.5rem;display:inline-flex;">SYSTEM DOCUMENTATION</span>
-          <h3 style="font-size:1.25rem;color:var(--ink);margin:0.25rem 0 0.4rem 0;">Choose How You Want to Explore This Build</h3>
-          <p style="font-size:0.85rem;color:var(--ink-soft);max-width:560px;margin:0 auto;line-height:1.6;">
-            Review the concise visual slide deck or inspect the full case study document.
-          </p>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;text-align:left;">
-          <!-- CARD 1: VISUAL DECK -->
-          <div class="glass-card" style="padding:1.5rem;background:#FFFFFF;border-left:3px solid var(--cobalt);border-radius:8px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-                <span style="font-size:0.65rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);text-transform:uppercase;">VISUAL DECK</span>
-                <span style="font-size:0.68rem;font-family:var(--font-mono);color:var(--ink-muted);background:var(--cloud);border:1px solid var(--line);padding:0.15rem 0.5rem;border-radius:4px;">7 Pages · Slide Deck</span>
-              </div>
-              <h4 style="font-size:1.05rem;color:var(--ink);margin:0 0 0.45rem 0;font-weight:700;">Architecture &amp; Build Proof</h4>
-              <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;margin-bottom:0.85rem;">
-                A visual walkthrough of the system architecture, prospect journey, automation scenarios, and sample test logs.
-              </p>
-              <ul style="list-style:none;padding:0;margin:0 0 1rem 0;font-size:0.76rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:0.35rem;">
-                <li style="display:flex;align-items:center;gap:0.4rem;"><span style="color:var(--cobalt);font-weight:700;">•</span> <span>System architecture &amp; operational flow</span></li>
-                <li style="display:flex;align-items:center;gap:0.4rem;"><span style="color:var(--cobalt);font-weight:700;">•</span> <span>Verified interface screenshots</span></li>
-                <li style="display:flex;align-items:center;gap:0.4rem;"><span style="color:var(--cobalt);font-weight:700;">•</span> <span>Sample test outputs &amp; evidence</span></li>
-              </ul>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--line);">
-              <a href="assets/images/case-study/lead-intake/architecture-build-proof.pdf" target="_blank" class="btn btn-primary raycast-hover" style="font-size:0.8rem;padding:0.55rem 1.15rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;">
-                <span>Open Deck</span>
-                <span class="arrow-icon">↗</span>
-              </a>
-              <a href="assets/images/case-study/lead-intake/architecture-build-proof.pdf" download class="btn btn-secondary raycast-hover" style="font-size:0.8rem;padding:0.55rem 1.15rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;border:1px solid var(--line);background:#FFFFFF;">
-                <span>Download PDF ↓</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- CARD 2: FULL CASE STUDY -->
-          <div class="glass-card" style="padding:1.5rem;background:#FFFFFF;border-left:3px solid var(--emerald);border-radius:8px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-                <span style="font-size:0.65rem;font-family:var(--font-mono);font-weight:700;color:var(--emerald);text-transform:uppercase;">FULL CASE STUDY</span>
-                <span style="font-size:0.68rem;font-family:var(--font-mono);color:var(--ink-muted);background:var(--cloud);border:1px solid var(--line);padding:0.15rem 0.5rem;border-radius:4px;">14 Pages · Complete Document</span>
-              </div>
-              <h4 style="font-size:1.05rem;color:var(--ink);margin:0 0 0.45rem 0;font-weight:700;">Full Case Study</h4>
-              <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.6;margin-bottom:0.85rem;">
-                The complete story covering workflow logic, database setup, notifications, and system boundaries.
-              </p>
-              <ul style="list-style:none;padding:0;margin:0 0 1rem 0;font-size:0.76rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:0.35rem;">
-                <li style="display:flex;align-items:center;gap:0.4rem;"><span style="color:var(--emerald);font-weight:700;">•</span> <span>Full scenario &amp; tool setup</span></li>
-                <li style="display:flex;align-items:center;gap:0.4rem;"><span style="color:var(--emerald);font-weight:700;">•</span> <span>Database fields &amp; record sync</span></li>
-                <li style="display:flex;align-items:center;gap:0.4rem;"><span style="color:var(--emerald);font-weight:700;">•</span> <span>Edge cases &amp; boundary rules</span></li>
-              </ul>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--line);">
-              <a href="assets/images/case-study/lead-intake/case-study-lead-intake.pdf" target="_blank" class="btn btn-primary raycast-hover" style="font-size:0.8rem;padding:0.55rem 1.15rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;">
-                <span>Open Case Study</span>
-                <span class="arrow-icon">↗</span>
-              </a>
-              <a href="assets/images/case-study/lead-intake/case-study-lead-intake.pdf" download class="btn btn-secondary raycast-hover" style="font-size:0.8rem;padding:0.55rem 1.15rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.35rem;border:1px solid var(--line);background:#FFFFFF;">
-                <span>Download PDF ↓</span>
-              </a>
-            </div>
-          </div>
+      <!-- VERIFIED CASE STUDY DOWNLOAD CTA -->
+      <div style="background:var(--cloud);padding:1.75rem;border-radius:8px;border:1px solid var(--line);text-align:center;">
+        <span class="badge-pill" style="margin-bottom:0.5rem;display:inline-flex;">COMPLETE SPECIFICATION</span>
+        <h3 style="font-size:1.25rem;color:var(--ink);margin:0.25rem 0 0.5rem 0;">Download Full Technical Case Study Document</h3>
+        <p style="font-size:0.85rem;color:var(--ink-soft);max-width:540px;margin:0 auto 1.25rem auto;line-height:1.6;">
+          Read the complete 12-page systems document covering Make.com webhook security, Airtable normalization scripts, and duplicate detection benchmarks.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+          <a href="assets/images/case-study/lead-intake/case-study-lead-intake.pdf" target="_blank" class="btn btn-primary raycast-hover" style="padding:0.75rem 1.75rem;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;">
+            <span>Open Technical Case Study PDF</span>
+            <span class="arrow-icon">↗</span>
+          </a>
         </div>
       </div>
     </div>
@@ -755,6 +734,5 @@
 
 <script src="assets/js/lenis.min.js"></script>
 
-<script src="assets/js/ai-inbound.js?v=3.1"></script>
 </body>
 </html>

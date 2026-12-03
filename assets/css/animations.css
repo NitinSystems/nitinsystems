@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ANIMATIONS & MOTION SYSTEM — 100% HARMONIZED UNIVERSAL FLOW (4:49 PM MASTER)
+   ANIMATIONS & MOTION SYSTEM - 100% HARMONIZED UNIVERSAL FLOW (4:49 PM MASTER)
    ========================================================================== */
 
 /* ── 1. CHOREOGRAPHED HERO ENTRANCE (ZERO PREMATURE FRAME 0 ARTIFACTS) ── */
@@ -143,22 +143,22 @@
 .wave-delay-6 { transition-delay: 0.48s; }
 
 
-/* ── 4. SPECULAR GRADIENT SCROLL SWEEP ── */
+/* -- 4. SPECULAR GRADIENT SCROLL SWEEP -- */
 .shimmer-sweep-title {
   opacity: 0;
   transform: translateY(24px);
   background: linear-gradient(105deg, #0F172A 0%, #0F172A 35%, #2563EB 50%, #38BDF8 58%, #0F172A 70%, #0F172A 100%);
   background-size: 260% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
   transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform, background-position;
 }
 
 .shimmer-sweep-title.in-view {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: translateY(0) !important;
   animation: specularShimmer 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
 }
 
