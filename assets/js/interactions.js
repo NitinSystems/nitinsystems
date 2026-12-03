@@ -494,9 +494,6 @@ async function handleAuditSubmit(e) {
 
   // Generate unique idempotency key for this transmission
   const idempotencyKey = 'sub_' + now + '_' + Math.random().toString(36).substring(2, 9);
-  
-  // Mark in sessionStorage before sending
-  sessionStorage.setItem(submissionSignature, now.toString());
 
   // LAYER 3: Structured Payload with Idempotency Token
   const payload = {
@@ -519,9 +516,9 @@ async function handleAuditSubmit(e) {
 
   const LEAD_PROXY_URL = '/api/lead';
 
-  // 8-Second Timeout Guard with AbortController
+  // 12-Second Timeout Guard with AbortController (gives /api/lead 8s upstream timeout room on cold start)
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const timeoutId = setTimeout(() => controller.abort(), 12000);
 
   let isSuccess = false;
 
@@ -545,7 +542,10 @@ async function handleAuditSubmit(e) {
   } finally {
     clearTimeout(timeoutId);
     if (isSuccess) {
-      try { localStorage.removeItem('nitin_pending_lead'); } catch(e) {}
+      try {
+        sessionStorage.setItem(submissionSignature, Date.now().toString());
+        localStorage.removeItem('nitin_pending_lead');
+      } catch(e) {}
       window.location.href = '/thank-you';
     } else {
       // Offline-Resilient Lead Queue & Email Failover Guard
