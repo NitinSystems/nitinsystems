@@ -210,7 +210,7 @@ export default async function handler(req, res) {
       try {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 7000);
+        const timeout = setTimeout(() => controller.abort(), 5500);
 
         const response = await fetch(endpoint, {
           method: 'POST',

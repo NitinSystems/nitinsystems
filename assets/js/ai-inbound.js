@@ -15,7 +15,7 @@
     leadWebhookUrl: '/api/lead',
     brandName: 'Nitin Systems',
     agentTitle: 'AI Systems Consultant',
-    timeoutMs: 8000,
+    timeoutMs: 15000,
     proactiveDelayMs: 18000
   };
 

@@ -516,9 +516,9 @@ async function handleAuditSubmit(e) {
 
   const LEAD_PROXY_URL = '/api/lead';
 
-  // 12-Second Timeout Guard with AbortController (gives /api/lead 8s upstream timeout room on cold start)
+  // 14-Second Timeout Guard with AbortController (gives /api/lead 10s upstream timeout room on cold start)
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 12000);
+  const timeoutId = setTimeout(() => controller.abort(), 14000);
 
   let isSuccess = false;
 
