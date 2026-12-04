@@ -52,6 +52,7 @@ Do not repeat the same stack question on every turn.
   1. Give a crisp 2-sentence workflow diagnosis.
   2. Invite them to review their pre-filled details in the intake card below so Nitin Mishra can prepare a written systems review.
   3. Append: [SHOW_INTAKE_CARD: {"full_name": "...", "company_name": "...", "industry_type": "...", "current_tech_stack": "...", "operational_bottleneck": "..."}]
+  4. Leave any unshared field (especially "full_name" and "company_name") as an empty string "" - never invent placeholders like "Team Member", "User", or "Unknown".
 
 INPUT DISAMBIGUATION:
 - Never guess an isolated single word ("alpha", "ok", "crm", a single unfamiliar word) is a person's name. Clarify briefly what software or bottleneck they mean.
@@ -210,7 +211,7 @@ export default async function handler(req, res) {
       try {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 5500);
+        const timeout = setTimeout(() => controller.abort(), 8000);
 
         const response = await fetch(endpoint, {
           method: 'POST',

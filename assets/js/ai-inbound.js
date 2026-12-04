@@ -15,7 +15,7 @@
     leadWebhookUrl: '/api/lead',
     brandName: 'Nitin Systems',
     agentTitle: 'AI Systems Consultant',
-    timeoutMs: 15000,
+    timeoutMs: 18000,
     proactiveDelayMs: 18000
   };
 
@@ -773,6 +773,15 @@
     };
   }
 
+  function cleanExtractedField(val) {
+    const trimmed = String(val || '').trim();
+    if (!trimmed) return '';
+    if (/^(team member|inbound prospect|b2b inquirer|prospect|user|client|visitor|unknown|n\/a|none|not provided|undisclosed|your name|\.\.\.)$/i.test(trimmed)) {
+      return '';
+    }
+    return trimmed;
+  }
+
   // 9. METHOD B: IN-CHAT INTERACTIVE INTAKE CARD RENDERER
   function renderIntakeCard(cardData) {
     const container = document.getElementById('ns-agent-messages');
@@ -782,10 +791,10 @@
     const existing = document.getElementById('ns-interactive-intake-card');
     if (existing) existing.remove();
 
-    const nameVal = (cardData.full_name || '').trim();
-    const companyVal = (cardData.company_name || '').trim();
-    const stackVal = (cardData.current_tech_stack || '').trim();
-    const bottleneckVal = (cardData.operational_bottleneck || '').trim();
+    const nameVal = cleanExtractedField(cardData.full_name);
+    const companyVal = cleanExtractedField(cardData.company_name);
+    const stackVal = cleanExtractedField(cardData.current_tech_stack);
+    const bottleneckVal = cleanExtractedField(cardData.operational_bottleneck);
 
     const cardRow = document.createElement('div');
     cardRow.id = 'ns-interactive-intake-card';
@@ -796,6 +805,7 @@
           <span class="ns-intake-card-title">Written Systems Review</span>
           <span class="ns-intake-card-badge">Founder Review</span>
         </div>
+        <div style="font-size:11.5px;color:#475569;line-height:1.45;margin:4px 0 10px 0;">Verify or complete your details below before requesting a review:</div>
         <div class="ns-intake-fields">
           <div class="ns-intake-row">
             <div class="ns-intake-group">
@@ -859,12 +869,12 @@
         submitBtn.innerHTML = '<span>Logging into Review Queue...</span>';
 
         const leadPayload = {
-          full_name: nameInput?.value?.trim() || nameVal || 'Inbound Prospect',
+          full_name: (nameInput?.value || '').trim() || 'Inbound Prospect',
           work_email: candidateEmail,
-          company_name: companyInput?.value?.trim() || companyVal || 'B2B Inquirer',
+          company_name: (companyInput?.value || '').trim() || 'B2B Inquirer',
           industry_type: cardData.industry_type || 'B2B Services',
-          current_tech_stack: stackInput?.value?.trim() || stackVal || 'Undisclosed Stack',
-          operational_bottleneck: bottleneckInput?.value?.trim() || bottleneckVal || 'Workflow friction discussed via AI Agent',
+          current_tech_stack: (stackInput?.value || '').trim() || 'Undisclosed Stack',
+          operational_bottleneck: (bottleneckInput?.value || '').trim() || 'Workflow friction discussed via AI Agent',
           project_type: 'Workflow Systems Consultation',
           service_interest: 'AI Consultative Systems Triage'
         };
