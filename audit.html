@@ -266,27 +266,27 @@
           <div class="form-field">
             <label for="audit-project-type" class="form-label" style="font-size:0.76rem;font-weight:600;">Project Type / Current State *</label>
             <select id="audit-project-type" name="project_type" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;background:#FFFFFF;border:1px solid var(--line);border-radius:6px;">
-              <option value="new-build">Build a new system from scratch (No automation currently)</option>
-              <option value="fix-pipeline">Fix or optimize a broken pipeline (Existing tools failing/leaking)</option>
-              <option value="scale-upgrade">Upgrade existing system (Add new tools, AI, or advanced logic)</option>
-              <option value="audit-consulting">General operations &amp; architecture audit</option>
+              <option value="new-build">Build a new workflow from scratch</option>
+              <option value="fix-pipeline">Fix or clean up an existing workflow</option>
+              <option value="scale-upgrade">Add a workflow or AI assistant to an existing setup</option>
+              <option value="audit-consulting">Initial workflow review / I&apos;m not sure what I need</option>
             </select>
           </div>
 
           <div class="form-field">
             <label for="audit-service" class="form-label" style="font-size:0.76rem;font-weight:600;">System or Service Needed *</label>
             <select id="audit-service" name="service_interest" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;background:#FFFFFF;border:1px solid var(--line);border-radius:6px;">
-              <option value="general">General Operations &amp; Systems Audit</option>
-              <option value="2-page-booking-funnel">2-Page Booking Funnel &amp; Fast Landing Page</option>
-              <option value="anti-no-show-engine">Automated Anti-No-Show Reminder Engine (12h/1h/5m)</option>
-              <option value="crm-pipeline">Clean CRM &amp; Sales Pipeline Setup (GHL / HubSpot)</option>
-              <option value="duplicate-verification">Lead Intake &amp; Duplicate Record Verification</option>
-              <option value="speed-to-lead">Speed-to-Lead Instant WhatsApp/Slack Alert Engine</option>
-              <option value="ai-lead-scoring">AI Lead Qualification &amp; Screening System</option>
-              <option value="post-meeting-seal">Post-Meeting AI Summary &amp; Action Item Engine</option>
-              <option value="multi-app-sync">Multi-App System Integration (Make / Zapier / Stripe)</option>
-              <option value="ai-journey-recovery">AI Customer Journey &amp; Pipeline Recovery Operations</option>
-              <option value="other">Other / Custom Architecture Review</option>
+              <option value="general">General Workflow &amp; Systems Review</option>
+              <option value="landing-page-booking-funnel">Conversion-Focused Landing Page &amp; Booking Funnel</option>
+              <option value="lead-capture-automation">Lead Capture &amp; Form Automation</option>
+              <option value="appointment-booking-reminders">Appointment Booking &amp; Calendar Integration</option>
+              <option value="crm-workflow-automation">CRM Setup &amp; Workflow Automation (GoHighLevel / HubSpot)</option>
+              <option value="lead-routing-deduplication">Lead Routing &amp; Duplicate Verification</option>
+              <option value="lead-alerts-followup">Speed-to-Lead Alerts &amp; First-Touch Follow-Up</option>
+              <option value="onsite-ai-assistant">On-Site AI Qualification Assistant</option>
+              <option value="ai-lead-workflows">AI-Assisted Lead Qualification &amp; CRM Workflows</option>
+              <option value="workflow-integrations">Workflow Integrations &amp; Automation (Make.com / Airtable / Zapier)</option>
+              <option value="other">Other / Custom Scope Combination</option>
             </select>
             <div id="audit-service-other-wrap" style="display:none;margin-top:0.45rem;">
               <input type="text" id="audit-service-other" name="custom_service_text" aria-label="Specify what system or workflow you need" placeholder="Specify what system or workflow you need..." class="form-input" style="padding:0.6rem 0.85rem;font-size:0.82rem;border:1px solid var(--line);border-radius:6px;width:100%;box-sizing:border-box;" />
@@ -296,11 +296,11 @@
 
         <div class="form-grid-2">
           <div class="form-field">
-            <label class="form-label" style="font-size:0.76rem;font-weight:600;">Full Name *</label>
+            <label for="audit-name" class="form-label" style="font-size:0.76rem;font-weight:600;">Full Name *</label>
             <input type="text" id="audit-name" name="full_name" aria-label="Your Name" required placeholder="Alex Morgan" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;" />
           </div>
           <div class="form-field">
-            <label class="form-label" style="font-size:0.76rem;font-weight:600;">Work Email *</label>
+            <label for="audit-email" class="form-label" style="font-size:0.76rem;font-weight:600;">Work Email *</label>
             <input type="email" id="audit-email" name="work_email" aria-label="Work Email" required placeholder="alex@company.com" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;" />
           </div>
         </div>
@@ -318,12 +318,12 @@
 
         <div class="form-field">
           <label for="audit-stack" class="form-label" style="font-size:0.76rem;font-weight:600;">Current Software / CRM</label>
-          <input type="text" id="audit-stack" aria-label="Current Software or CRM" name="tech_stack" placeholder="e.g. HubSpot, GHL, Make, Airtable" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;" />
+          <input type="text" id="audit-stack" aria-label="Current Software or CRM" name="tech_stack" placeholder="e.g. GoHighLevel, Make.com, Airtable, Calendly, HubSpot" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;" />
         </div>
 
         <div class="form-field">
-          <label class="form-label" style="font-size:0.76rem;font-weight:600;">What workflow or bottleneck are you solving? *</label>
-          <textarea required rows="3" name="operational_bottleneck" placeholder="Describe manual steps, dropped leads, or tools that need connecting..." class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;resize:vertical;"></textarea>
+          <label for="audit-bottleneck" class="form-label" style="font-size:0.76rem;font-weight:600;">What workflow or bottleneck are you solving? *</label>
+          <textarea id="audit-bottleneck" required rows="3" name="operational_bottleneck" placeholder="Describe manual steps, dropped leads, or tools that need connecting..." class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;resize:vertical;"></textarea>
         </div>
 
         <!-- Client-Side Honeypot Trap (Anti-Bot Perimeter) -->
@@ -381,9 +381,9 @@
       <!-- STEP 01 -->
       <div class="glass-card" style="padding:1.85rem;background:#FFFFFF;border-top:3px solid var(--cobalt);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div style="font-size:0.68rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.5rem;letter-spacing:0.05em;">STEP 01 · DIAGNOSIS (&lt; 24H)</div>
-          <h3 style="font-size:1.1rem;color:var(--ink);margin-bottom:0.5rem;font-weight:700;">Direct System Audit</h3>
-          <p style="font-size:0.83rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1rem;">Nitin Mishra analyzes your pipeline friction, CRM data leaks, and dropped leads to map high-impact automation quick-wins.</p>
+          <div style="font-size:0.68rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.5rem;letter-spacing:0.05em;">STEP 01 · INITIAL REVIEW (&lt; 24H)</div>
+          <h3 style="font-size:1.1rem;color:var(--ink);margin-bottom:0.5rem;font-weight:700;">Initial Enquiry Review</h3>
+          <p style="font-size:0.83rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1rem;">Nitin Mishra reviews your submitted software stack and workflow bottleneck directly to confirm fit and clarify requirements before scoping.</p>
         </div>
         <div style="font-size:0.72rem;font-family:var(--font-mono);color:var(--cobalt);background:var(--cobalt-light);border:1px solid var(--cobalt-border);padding:0.25rem 0.65rem;border-radius:6px;display:inline-flex;align-items:center;gap:0.35rem;width:fit-content;">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -394,9 +394,9 @@
       <!-- STEP 02 -->
       <div class="glass-card" style="padding:1.85rem;background:#FFFFFF;border-top:3px solid var(--sky-accent);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;">
         <div>
-          <div style="font-size:0.68rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.5rem;letter-spacing:0.05em;">STEP 02 · ARCHITECTURE</div>
-          <h3 style="font-size:1.1rem;color:var(--ink);margin-bottom:0.5rem;font-weight:700;">Visual Blueprint &amp; Fixed Scope</h3>
-          <p style="font-size:0.83rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1rem;">Receive a clear system flow schematic (Make.com, HubSpot, Airtable) with a transparent fixed-price scope and delivery schedule.</p>
+          <div style="font-size:0.68rem;font-family:var(--font-mono);font-weight:700;color:var(--cobalt);margin-bottom:0.5rem;letter-spacing:0.05em;">STEP 02 · SCOPE &amp; PLAN</div>
+          <h3 style="font-size:1.1rem;color:var(--ink);margin-bottom:0.5rem;font-weight:700;">System Scope &amp; Fixed Quote</h3>
+          <p style="font-size:0.83rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1rem;">Receive a clear written scope covering deliverables, connected tools (GoHighLevel, Make.com, Airtable, or HubSpot), estimated timeline, and a fixed project quote.</p>
         </div>
         <div style="font-size:0.72rem;font-family:var(--font-mono);color:#065F46;background:#D1FAE5;border:1px solid #A7F3D0;padding:0.25rem 0.65rem;border-radius:6px;display:inline-flex;align-items:center;gap:0.35rem;width:fit-content;">
           <span>✓ Clear Milestone Schedule</span>
@@ -468,7 +468,6 @@
           <li><a href="/systems" style="font-size:0.8rem;color:var(--ink-soft);text-decoration:none;">Systems Library</a></li>
           <li><a href="/approach" style="font-size:0.8rem;color:var(--ink-soft);text-decoration:none;">Approach</a></li>
           <li><a href="/about" style="font-size:0.8rem;color:var(--ink-soft);text-decoration:none;">About</a></li>
-          <li><a href="/insights" style="font-size:0.8rem;color:var(--ink-soft);text-decoration:none;">Insights</a></li>
           <li><a href="/audit" style="font-size:0.8rem;color:var(--ink-soft);text-decoration:none;">Discuss a Project</a></li>
         </ul>
       </div>
@@ -476,7 +475,7 @@
       <!-- Column 3: Systems & Case Studies Single CTA Card -->
       <div>
         <h3 style="font-family:var(--font-serif);font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--ink);margin-bottom:0.85rem;">Systems &amp; Proof</h3>
-        <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1.15rem;max-width:320px;">Explore documented client implementations, architecture blueprints, and end-to-end workflow case studies.</p>
+        <p style="font-size:0.8rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1.15rem;max-width:320px;">Explore system blueprints, architecture notes, and workflow breakdowns.</p>
         <a href="/systems" class="btn btn-secondary raycast-hover" style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.78rem;padding:0.55rem 1.15rem;text-decoration:none;border-radius:0.5rem;font-weight:600;">
           <span>Explore Systems Library</span>
           <span style="color:var(--cobalt);">&rarr;</span>
@@ -507,22 +506,39 @@
 
 
 <script>
-  // Auto-select service dropdown based on URL query parameter (?service=...)
-  document.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const serviceParam = urlParams.get('service');
-    if (serviceParam) {
+  // Auto-select service dropdown based on URL query parameter (?service=...) with legacy backward compatibility
+  (function() {
+    const legacyServiceMap = {
+      '2-page-booking-funnel': 'landing-page-booking-funnel',
+      'anti-no-show-engine': 'appointment-booking-reminders',
+      'crm-pipeline': 'crm-workflow-automation',
+      'duplicate-verification': 'lead-routing-deduplication',
+      'speed-to-lead': 'lead-alerts-followup',
+      'ai-lead-scoring': 'ai-lead-workflows',
+      'multi-app-sync': 'workflow-integrations',
+      'meta-ad-connector': 'other',
+      'ai-journey-recovery': 'other',
+      'post-meeting-seal': 'other'
+    };
+
+    function applyServicePreselection() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawParam = (urlParams.get('service') || '').trim();
       const selectEl = document.getElementById('audit-service');
-      if (selectEl) {
-        for (let i = 0; i < selectEl.options.length; i++) {
-          if (selectEl.options[i].value === serviceParam) {
-            selectEl.selectedIndex = i;
-            break;
-          }
-        }
-      }
+      if (!selectEl || !rawParam) return;
+
+      const mappedValue = legacyServiceMap[rawParam] || rawParam;
+      const hasMatch = Array.from(selectEl.options).some(opt => opt.value === mappedValue);
+      selectEl.value = hasMatch ? mappedValue : 'general';
+      selectEl.dispatchEvent(new Event('change', { bubbles: true }));
     }
-  });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', applyServicePreselection);
+    } else {
+      applyServicePreselection();
+    }
+  })();
 </script>
 <script src="assets/js/ai-inbound.js?v=3.6"></script>
 </body>
