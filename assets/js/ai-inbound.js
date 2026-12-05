@@ -15,7 +15,7 @@
     leadWebhookUrl: '/api/lead',
     brandName: 'Nitin Systems',
     agentTitle: 'AI Systems Consultant',
-    timeoutMs: 18000,
+    timeoutMs: 22000,
     proactiveDelayMs: 18000
   };
 
@@ -33,7 +33,8 @@
     history: [], // [{ role: 'user'|'model', parts: [{ text: '...' }] }]
     isThinking: false,
     dispatchedEmail: null,
-    promptDismissed: false
+    promptDismissed: false,
+    lastLatencyMs: null
   };
 
   // 2. DOM INJECTION (SELF-MOUNTING)
@@ -367,6 +368,7 @@
 
     showTypingIndicator();
 
+    const gatewayStartMs = Date.now();
     try {
       // Sliding Context Window: Cap sent history to the last 6 messages (3 user turns + 3 assistant turns)
       // while keeping the master system prompt intact. This eliminates token bloat and keeps latency under 2 seconds!
@@ -404,10 +406,16 @@
       try {
         response = await callChatGateway(requestBody, CONFIG.timeoutMs);
       } catch (firstErr) {
-        console.warn('[Nitin Systems AI Agent] Mobile/first connection hesitated. Executing silent background retry...');
-        // Silent automatic retry for mobile cellular resilience
-        response = await callChatGateway(requestBody, CONFIG.timeoutMs);
+        const elapsedMs = Date.now() - gatewayStartMs;
+        // Retry only fast transient network drops; never run a second full wait after an AbortError timeout.
+        if (firstErr?.name !== 'AbortError' && elapsedMs < 3500) {
+          console.warn('[Nitin Systems AI Agent] Brief network drop. Running single quick retry...');
+          response = await callChatGateway(requestBody, Math.max(8000, CONFIG.timeoutMs - elapsedMs));
+        } else {
+          throw firstErr;
+        }
       }
+      state.lastLatencyMs = Date.now() - gatewayStartMs;
 
       if (!response.ok) {
         throw new Error('Chat proxy gateway returned status ' + response.status);
@@ -537,44 +545,89 @@
       }
 
     } catch (err) {
+      state.lastLatencyMs = typeof gatewayStartMs === 'number' ? (Date.now() - gatewayStartMs) : null;
       console.warn('[Nitin Systems AI Agent Resilient Fallback Activated]', err);
       hideTypingIndicator();
 
-      // Consultative Fallback Engine: Never display broken system errors or force visitors off the chat.
+      const detectClientLang = () => {
+        const check = (t) => {
+          if (/[\u0900-\u097F]/.test(t)) return 'hi';
+          if (/\b(mujhe|kya|kaise|karu|kare|karta|karti|karne|nahi|nhi|hai|hain|toh|fir|phir|apna|apni|apne|batao|bata|bana|banaye|chahiye|samjhao|mera|meri|mere|hum|kaunsa|kaun|kiska|kis|baat|aap|aapki|aapko|sab|liye|waqt|samajh|bol)\b/i.test(t)) return 'hinglish';
+          return null;
+        };
+        const direct = check(userText || '');
+        if (direct) return direct;
+        for (let i = state.history.length - 1; i >= 0; i--) {
+          if (state.history[i]?.role === 'user') {
+            const prev = check(state.history[i]?.parts?.[0]?.text || '');
+            if (prev) return prev;
+          }
+        }
+        return 'en';
+      };
+
+      const pickClientVariant = (options) => {
+        let lastBotText = '';
+        for (let i = state.history.length - 2; i >= 0; i--) {
+          if (state.history[i]?.role === 'model') {
+            lastBotText = (state.history[i]?.parts?.[0]?.text || '').trim();
+            break;
+          }
+        }
+        return lastBotText === options[0] ? options[1] : options[0];
+      };
+
+      // Consultative Fallback Engine: Never display broken system errors or repeat verbatim loops.
       const hasReachedTurn2 = state.history.length >= 3;
       const context = extractContextFromHistory();
       const hasContext = Boolean(context.company_name || context.current_tech_stack);
       const lowerUser = (userText || '').toLowerCase();
+      const lang = detectClientLang();
+      const isTimeout = err?.name === 'AbortError';
 
       if (hasReachedTurn2 && hasContext && !state.dispatchedEmail) {
-        const roadmapNotice = "Thank you for sharing those details. Nitin Mishra reviews requests directly and prepares a written systems breakdown within 1 business day. Please confirm your details in the intake card below:";
+        const roadmapNotice = lang === 'hinglish'
+          ? 'Aapke tools aur workflow context ke liye dhanyavaad. Nitin Mishra isey 1 business day mein review karenge - kripya niche diye card mein apni details verify karke submit karein:'
+          : 'Thank you for sharing those details. Nitin Mishra reviews requests directly and prepares a written systems breakdown within 1 business day. Please confirm your details in the intake card below:';
         appendBotMessage(roadmapNotice);
-        state.history.push({
-          role: 'model',
-          parts: [{ text: roadmapNotice }]
-        });
+        state.history.push({ role: 'model', parts: [{ text: roadmapNotice }] });
         renderIntakeCard(context);
       } else if (lowerUser.includes('father') || lowerUser.includes('mother') || lowerUser.includes('born') || lowerUser.includes('human')) {
-        const ontologicalNotice = "As an AI systems assistant, I am software code and do not have biological parents. Nitin Mishra is the Founder and Automation Systems Specialist at Nitin Systems. What operational workflows would you like to explore?";
+        const ontologicalNotice = lang === 'hinglish'
+          ? 'Main ek AI systems assistant hoon aur software code par kaam karta hoon. Nitin Systems ko Nitin Mishra ne banaya hai - bataiye aap kis business workflow par baat karna chahte hain?'
+          : 'As an AI systems assistant, I am software code and do not have biological parents. Nitin Mishra is the Founder and Automation Systems Specialist at Nitin Systems. What operational workflows would you like to explore?';
         appendBotMessage(ontologicalNotice);
-        state.history.push({
-          role: 'model',
-          parts: [{ text: ontologicalNotice }]
-        });
-      } else if (lowerUser.includes('founder') || lowerUser.includes('owner') || lowerUser.includes('who are you') || lowerUser.includes('nitin')) {
-        const founderNotice = "Nitin Systems is founded and personally operated by Nitin Mishra, focusing on B2B workflow automation, CRM pipelines, and webhook integrations. Feel free to describe any workflow process you are looking to improve.";
+        state.history.push({ role: 'model', parts: [{ text: ontologicalNotice }] });
+      } else if (lowerUser.includes('founder') || lowerUser.includes('owner') || lowerUser.includes('who are you') || lowerUser.includes('nitin') || lowerUser.includes('specialist')) {
+        const founderVariants = lang === 'hinglish'
+          ? [
+              'Nitin Systems ko Nitin Mishra operate karte hain, jinka main focus B2B lead intake, GoHighLevel aur HubSpot CRM pipelines, Make.com automation, aur booking systems par hai. Aap kis process ko automate karna chahte hain?',
+              'Nitin Mishra B2B workflow automation aur CRM systems design karte hain (GoHighLevel, Make.com, Airtable, HubSpot). Aap apna current setup batayein.'
+            ]
+          : [
+              'Nitin Systems is founded and personally operated by Nitin Mishra, focusing on B2B lead capture, GoHighLevel and HubSpot CRM pipelines, Make.com automation, and booking workflows. Feel free to share a process you want to improve.',
+              'Nitin Mishra specializes in practical B2B workflow automation across GoHighLevel, Make.com, Airtable, and HubSpot. Let me know which tools or bottleneck your team is facing.'
+            ];
+        const founderNotice = pickClientVariant(founderVariants);
         appendBotMessage(founderNotice);
-        state.history.push({
-          role: 'model',
-          parts: [{ text: founderNotice }]
-        });
+        state.history.push({ role: 'model', parts: [{ text: founderNotice }] });
       } else {
-        const followUpNotice = "I am reviewing your workflow context. Feel free to share the tools you use or the main process bottleneck your team is handling.";
+        const timeoutOrNetworkVariants = lang === 'hinglish'
+          ? [
+              isTimeout
+                ? 'Connection slow hone ki wajah se is message ka reply time par nahi aaya. Kripya apna sawal dobara bhejein ya apne current CRM tools aur bottleneck likhein.'
+                : 'Abhi network connect nahi ho paaya. Kripya thodi der baad dobara try karein ya /audit page se seedha review request bhejein.',
+              'Abhi AI response temporarily slow hai. Aap apne tools aur workflow bottleneck likh sakte hain taaki main review card khol sakoon, ya /audit page use karein.'
+            ]
+          : [
+              isTimeout
+                ? 'That request timed out before the server responded. Please retry your message, or share your tools and main workflow bottleneck here.'
+                : 'I hit a temporary connection error reaching the assistant. Please retry in a moment, or submit your workflow details directly via the /audit page.',
+              'The assistant is temporarily taking longer than usual to reply. Share your current tools and operational bottleneck here, or request a written review on /audit.'
+            ];
+        const followUpNotice = pickClientVariant(timeoutOrNetworkVariants);
         appendBotMessage(followUpNotice);
-        state.history.push({
-          role: 'model',
-          parts: [{ text: followUpNotice }]
-        });
+        state.history.push({ role: 'model', parts: [{ text: followUpNotice }] });
       }
     } finally {
       state.isThinking = false;
