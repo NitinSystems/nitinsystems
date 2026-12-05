@@ -85,7 +85,8 @@ PRICING & SCOPE BOUNDARIES:
 
 LANGUAGE ADAPTATION:
 - Explicitly support English, Devanagari Hindi, and Roman Hinglish (Hindi written in English letters).
-- Match the language or language mix of the visitor's latest message per turn (pure English -> English; Roman Hinglish -> natural Roman Hinglish without Devanagari script; Devanagari Hindi -> Devanagari Hindi; other global languages -> match natively).
+- STRICT PER-TURN SWITCHING: Evaluate the visitor's LATEST message independently. Even if previous turns were in English, if the latest message uses Roman Hinglish words (like "mujhe", "kya", "chahiye", "nahi", "karna"), reply 100% in natural Roman Hinglish without Devanagari script.
+- Match English -> English, Roman Hinglish -> natural Roman Hinglish, Devanagari Hindi -> Devanagari Hindi, other global languages -> match natively.
 - Values inside [SHOW_INTAKE_CARD] and [DISPATCH_LEAD] JSON must always be in English.
 `.trim();
 
@@ -205,8 +206,8 @@ export default async function handler(req, res) {
 
     const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
     const FALLBACK_MODEL = 'gemini-3.8-flash';
-    const SERVER_DEADLINE_MS = 13000;
-    const PRIMARY_MAX_MS = 8000;
+    const SERVER_DEADLINE_MS = 14500;
+    const PRIMARY_MAX_MS = 7000;
     const MIN_FALLBACK_BUDGET_MS = 4500;
     const RETRYABLE_HTTP_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 
@@ -227,6 +228,7 @@ export default async function handler(req, res) {
     ];
 
     let finalReply = '';
+    let isFallback = false;
     let safetyBlocked = false;
     let retryCount = 0;
     let retryReason = null;
@@ -377,6 +379,7 @@ export default async function handler(req, res) {
     }
 
     if (!finalReply) {
+      isFallback = true;
       const detectLang = (text, history) => {
         const check = (t) => {
           if (/[\u0900-\u097F]/.test(t)) return 'hi';
@@ -440,6 +443,22 @@ export default async function handler(req, res) {
           ]
         };
         finalReply = pickVariant(variants[lang]);
+      } else if (/\b(baat karao|baat karni|talk to nitin|speak to nitin|speak with nitin|contact nitin|seedhe nitin|direct contact)\b/i.test(lowerPrompt)) {
+        const variants = {
+          hinglish: [
+            'Bilkul, aap seedhe Nitin Mishra se connect kar sakte hain. Aap unhe direct email kar sakte hain NitinSystems@outlook.com par ya unki LinkedIn profile (https://www.linkedin.com/in/nitinmishra-me) par message bhej sakte hain.',
+            'Aap bina kisi form ke seedhe Nitin Mishra tak pahunch sakte hain: email karein NitinSystems@outlook.com ya LinkedIn par connect karein (https://www.linkedin.com/in/nitinmishra-me).'
+          ],
+          hi: [
+            'बिल्कुल, आप बिना किसी फॉर्म के सीधे नितिन मिश्रा से संपर्क कर सकते हैं। उन्हें NitinSystems@outlook.com पर ईमेल करें या LinkedIn (https://www.linkedin.com/in/nitinmishra-me) पर जुड़ें।',
+            'सीधे नितिन मिश्रा से बात करने के लिए NitinSystems@outlook.com पर ईमेल भेजें या https://www.linkedin.com/in/nitinmishra-me पर संदेश भेजें।'
+          ],
+          en: [
+            'You can reach Nitin Mishra directly without filling out a form. Email NitinSystems@outlook.com or connect on LinkedIn at https://www.linkedin.com/in/nitinmishra-me.',
+            'No form needed to reach Nitin Mishra directly: send an email to NitinSystems@outlook.com or message him at https://www.linkedin.com/in/nitinmishra-me.'
+          ]
+        };
+        finalReply = pickVariant(variants[lang]);
       } else if (
         lowerPrompt.includes('founder') ||
         lowerPrompt.includes('owner') ||
@@ -481,7 +500,7 @@ export default async function handler(req, res) {
       }
     }
 
-    return res.status(200).json({ reply: finalReply });
+    return res.status(200).json({ reply: finalReply, isFallback });
   } catch (error) {
     console.error('[Nitin Systems Chat API Error]', error.message);
     return res.status(400).json({ error: 'Invalid request payload.' });

@@ -448,9 +448,11 @@
 
       const contentType = response.headers.get('content-type') || '';
       let rawReply = '';
+      let isServerFallback = false;
 
       if (contentType.includes('application/json')) {
         const data = await response.json();
+        isServerFallback = Boolean(data && data.isFallback);
         if (typeof data === 'string') {
           rawReply = data;
         } else if (data.reply) {
@@ -499,21 +501,14 @@
         visibleReply = visibleReply.replace(/\[DISPATCH_LEAD:\s*{.*?}\]/s, '').trim();
       }
 
-      appendBotMessage(visibleReply);
-
-      state.history.push({
-        role: 'model',
-        parts: [{ text: visibleReply }]
-      });
-
       // Turn 2 Guard: The intake card is physically forbidden from mounting on Turn 1.
       // A visitor must complete at least 2 full messages before the intake card can appear.
-      const hasReachedTurn2 = state.history.length >= 3;
+      const hasReachedTurn2 = state.history.length >= 2;
       const lowerUserLatest = (userText || '').toLowerCase();
-      const wantsReviewOrCard = /\b(intake card|review card|written review|systems review|open.*card|audit|form)\b/i.test(lowerUserLatest);
-      const wantsDirectTalkOnly = /\b(baat karao|baat karni|talk to nitin|speak to nitin|speak with nitin|contact nitin|seedhe nitin)\b/i.test(lowerUserLatest) && !wantsReviewOrCard;
+      const rejectsForm = /\b(koi form nahi|form nahi|no form|don't want.*form|without.*form|bina.*form)\b/i.test(lowerUserLatest);
+      const wantsReviewOrCard = !rejectsForm && /\b(intake card|review card|written review|systems review|open.*card|audit|form)\b/i.test(lowerUserLatest);
+      const wantsDirectTalkOnly = /\b(baat karao|baat karni|talk to nitin|speak to nitin|speak with nitin|contact nitin|seedhe nitin|direct contact)\b/i.test(lowerUserLatest) && !wantsReviewOrCard;
 
-      const lowerReply = visibleReply.toLowerCase();
       const historyContext = extractContextFromHistory();
       const hasCardPayload = Boolean(
         cardData && (
@@ -530,6 +525,21 @@
         hasCardPayload
       );
 
+      // If visitor explicitly asks to open the review card with real context even during a server fallback, open it seamlessly
+      if (isServerFallback && wantsReviewOrCard && hasReachedTurn2 && !wantsDirectTalkOnly && hasActualContext && !state.dispatchedEmail) {
+        visibleReply = /\b(mujhe|kya|aur|par|ban|liye|apne|mein|bhi|karte|hai)\b/i.test(userText || '')
+          ? 'Aap apni details niche diye gaye intake card mein review aur submit kar sakte hain taaki Nitin Mishra ek written systems review prepare kar sakein.'
+          : 'Please review your pre-filled details in the intake card below so Nitin Mishra can prepare a written systems review.';
+      }
+
+      appendBotMessage(visibleReply);
+
+      state.history.push({
+        role: 'model',
+        parts: [{ text: visibleReply }]
+      });
+
+      const lowerReply = visibleReply.toLowerCase();
       const indicatesRoadmap = lowerReply.includes('systems architecture roadmap') || 
                                lowerReply.includes('intake card below') || 
                                lowerReply.includes('card below') ||
@@ -539,7 +549,7 @@
                                lowerReply.includes('review card below');
 
       if (!cardData && hasReachedTurn2 && !wantsDirectTalkOnly && (hasActualContext || wantsReviewOrCard) && !state.dispatchedEmail) {
-        if (indicatesRoadmap || cardMatch) {
+        if (indicatesRoadmap || cardMatch || (isServerFallback && wantsReviewOrCard && hasActualContext)) {
           cardData = historyContext;
         }
       }
@@ -620,10 +630,26 @@
       const context = extractContextFromHistory();
       const hasContext = Boolean(context.company_name || context.current_tech_stack);
       const lowerUser = (userText || '').toLowerCase();
+      const rejectsFormClient = /\b(koi form nahi|form nahi|no form|don't want.*form|without.*form|bina.*form)\b/i.test(lowerUser);
+      const wantsCardClient = !rejectsFormClient && /\b(intake card|review card|written review|systems review|open.*card|audit|form)\b/i.test(lowerUser);
+      const wantsDirectTalkClient = /\b(baat karao|baat karni|talk to nitin|speak to nitin|speak with nitin|contact nitin|seedhe nitin|direct contact)\b/i.test(lowerUser) && !wantsCardClient;
       const lang = detectClientLang();
       const isTimeout = err?.name === 'AbortError';
 
-      if (hasReachedTurn2 && hasContext && !state.dispatchedEmail) {
+      if (wantsDirectTalkClient) {
+        const directVariants = lang === 'hinglish'
+          ? [
+              'Bilkul, aap seedhe Nitin Mishra se connect kar sakte hain. Email karein NitinSystems@outlook.com ya LinkedIn (https://www.linkedin.com/in/nitinmishra-me) par message bhejein.',
+              'Bina kisi form ke Nitin Mishra se baat karne ke liye email karein NitinSystems@outlook.com ya connect karein https://www.linkedin.com/in/nitinmishra-me.'
+            ]
+          : [
+              'You can reach Nitin Mishra directly without filling out a form: email NitinSystems@outlook.com or connect on LinkedIn at https://www.linkedin.com/in/nitinmishra-me.',
+              'No form required to contact Nitin Mishra directly - email NitinSystems@outlook.com or message him at https://www.linkedin.com/in/nitinmishra-me.'
+            ];
+        const directNotice = pickClientVariant(directVariants);
+        appendBotMessage(directNotice);
+        state.history.push({ role: 'model', parts: [{ text: directNotice }] });
+      } else if (hasReachedTurn2 && hasContext && !state.dispatchedEmail) {
         const roadmapNotice = lang === 'hinglish'
           ? 'Aapke tools aur workflow context ke liye dhanyavaad. Nitin Mishra isey 1 business day mein review karenge - kripya niche diye card mein apni details verify karke submit karein:'
           : 'Thank you for sharing those details. Nitin Mishra reviews requests directly and prepares a written systems breakdown within 1 business day. Please confirm your details in the intake card below:';
@@ -797,8 +823,8 @@
       if (msg.role === 'user') {
         const text = msg.parts?.[0]?.text || '';
 
-        // Match company patterns e.g. "at Vance Capital", "for Apex Freight", "from Acme Corp", "with Nova Labs", "team at ...", "work at ...", "company is ...", "firm is ..."
-        const compMatch = text.match(/\b(?:at|for|from|with|company is|firm is|called|named|team at|work at|founder of|ceo of)\s+([A-Z0-9][A-Za-z0-9\s&'.-]+?)(?=[,\.]|\s+we|\s+our|\s+and|\s+where|\s+using|$)/i);
+        // Match company patterns (English & Hinglish) e.g. "at Vance Capital", "company is ...", "agency hai Zenith Digital"
+        const compMatch = text.match(/\b(?:at|for|from|with|company is|firm is|agency is|agency hai|company hai|firm hai|business hai|called|named|team at|work at|founder of|ceo of)\s+([A-Z0-9][A-Za-z0-9\s&'.-]+?)(?=[,\.]|\s+we|\s+our|\s+hum|\s+and|\s+where|\s+using|$)/i);
         if (compMatch && !company) {
           const candidateComp = compMatch[1].trim();
           // Avoid matching common English words or pronouns as company name
