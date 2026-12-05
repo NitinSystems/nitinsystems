@@ -274,12 +274,36 @@
     return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
-  function appendBotMessage(html) {
+  function formatBotMessageHtml(rawText) {
+    const clean = String(rawText || '').replace(/[\u2014\u2013]/g, ' - ');
+    const escaped = escapeHtml(clean);
+    const linkPattern = /((?:https?:\/\/|www\.|linkedin\.com\/)[^\s<]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/gi;
+    return escaped
+      .replace(linkPattern, (token) => {
+        let core = token;
+        let trail = '';
+        while (core.length > 1 && /[.,;!?)]$/.test(core)) {
+          trail = core.slice(-1) + trail;
+          core = core.slice(0, -1);
+        }
+        if (!core) return token;
+        if (core.includes('@') && !core.startsWith('http')) {
+          return `<a href="mailto:${core}" style="color:#2563EB;text-decoration:underline;word-break:break-word;">${core}</a>${trail}`;
+        }
+        const href = /^https?:\/\//i.test(core) ? core : `https://${core}`;
+        return `<a href="${href}" target="_blank" rel="noopener noreferrer" style="color:#2563EB;text-decoration:underline;word-break:break-word;">${core}</a>${trail}`;
+      })
+      .replace(/\r?\n/g, '<br>');
+  }
+
+  function appendBotMessage(text, isTrustedHtml = false) {
     const container = document.getElementById('ns-agent-messages');
     if (!container) return;
 
-    // Zero-Tolerance Em-Dash Sanitization Barrier
-    const sanitizedHtml = (html || '').replace(/[\u2014\u2013]/g, ' - ');
+    // Zero-Tolerance Em-Dash Sanitization Barrier + clickable URL/email links
+    const sanitizedHtml = isTrustedHtml
+      ? (text || '').replace(/[\u2014\u2013]/g, ' - ')
+      : formatBotMessageHtml(text);
 
     const row = document.createElement('div');
     row.className = 'ns-message-row ns-message-bot';
@@ -342,7 +366,8 @@
     appendBotMessage(
       `Welcome to Nitin Systems. I am the <strong>AI Systems Consultant</strong>.<br><br>` +
       `I help evaluate B2B workflow friction across lead intake, CRM syncing, and follow-up automation.<br><br>` +
-      `You can ask about our services, or describe your current software tools and operational bottleneck to get started.`
+      `You can ask about our services, or describe your current software tools and operational bottleneck to get started.`,
+      true
     );
   }
 
@@ -482,25 +507,38 @@
       });
 
       // Turn 2 Guard: The intake card is physically forbidden from mounting on Turn 1.
-      // A visitor must complete at least 2 full messages (Turn 1 inquiry + Turn 2 stack details) before the roadmap card can appear.
+      // A visitor must complete at least 2 full messages before the intake card can appear.
       const hasReachedTurn2 = state.history.length >= 3;
+      const lowerUserLatest = (userText || '').toLowerCase();
+      const wantsReviewOrCard = /\b(intake card|review card|written review|systems review|open.*card|audit|form)\b/i.test(lowerUserLatest);
+      const wantsDirectTalkOnly = /\b(baat karao|baat karni|talk to nitin|speak to nitin|speak with nitin|contact nitin|seedhe nitin)\b/i.test(lowerUserLatest) && !wantsReviewOrCard;
 
-      // Dual-Layer Card Interceptor (Fail-safe Determinism):
-      // The intake card is ONLY for qualifying visitors who have shared actual friction or software tools.
-      // It must NEVER appear for general FAQ or background questions (e.g. "Who is founder?", "What did he do?").
       const lowerReply = visibleReply.toLowerCase();
       const historyContext = extractContextFromHistory();
+      const hasCardPayload = Boolean(
+        cardData && (
+          cleanExtractedField(cardData.company_name) ||
+          cleanExtractedField(cardData.current_tech_stack) ||
+          cleanExtractedField(cardData.operational_bottleneck) ||
+          cleanExtractedField(cardData.industry_type)
+        )
+      );
       const hasActualContext = Boolean(
         historyContext.company_name || 
         historyContext.current_tech_stack || 
-        (historyContext.operational_bottleneck && historyContext.operational_bottleneck.length > 10)
+        (historyContext.operational_bottleneck && historyContext.operational_bottleneck.length > 10) ||
+        hasCardPayload
       );
 
       const indicatesRoadmap = lowerReply.includes('systems architecture roadmap') || 
                                lowerReply.includes('intake card below') || 
-                               lowerReply.includes('card below');
+                               lowerReply.includes('card below') ||
+                               lowerReply.includes('intake card mein') ||
+                               lowerReply.includes('ye lijiye aapka intake card') ||
+                               lowerReply.includes('niche diye gaye intake card') ||
+                               lowerReply.includes('review card below');
 
-      if (!cardData && hasReachedTurn2 && hasActualContext && !state.dispatchedEmail) {
+      if (!cardData && hasReachedTurn2 && !wantsDirectTalkOnly && (hasActualContext || wantsReviewOrCard) && !state.dispatchedEmail) {
         if (indicatesRoadmap || cardMatch) {
           cardData = historyContext;
         }
@@ -521,8 +559,8 @@
         }
       }
 
-      // STRICT GATE: Never render the card unless the visitor has provided real context and reached Turn 2+
-      if (cardData && hasReachedTurn2 && hasActualContext && !state.dispatchedEmail) {
+      // STRICT GATE: Never render on Turn 1, never force card if visitor only wants direct contact with Nitin
+      if (cardData && hasReachedTurn2 && !wantsDirectTalkOnly && (hasActualContext || wantsReviewOrCard) && !state.dispatchedEmail) {
         renderIntakeCard(cardData);
       }
 
@@ -797,10 +835,16 @@
           stack = tools.join(', ');
         }
 
-        // Match bottleneck sentence
-        if (!bottleneck) {
+        // Match bottleneck or project-intent sentence (English + Hinglish)
+        if (!bottleneck && text.length >= 14) {
           const lower = text.toLowerCase();
-          const triggerWords = ['bottleneck', 'sync', 'duplicate', 'friction', 'manual', 'delay', 'broken', 'failing', 'fails', 'error', 'drop', 'lost', 'drift', 'reconciliation', 'race condition', 'webhook'];
+          const triggerWords = [
+            'bottleneck', 'sync', 'duplicate', 'friction', 'manual', 'delay', 'broken',
+            'failing', 'fails', 'error', 'drop', 'lost', 'drift', 'reconciliation',
+            'race condition', 'webhook', 'voice agent', 'ai agent', 'chatbot', 'healthcare',
+            'booking', 'calendar', 'crm', 'automation', 'workflow', 'pipeline', 'leads',
+            'follow-up', 'automate', 'chahiye', 'banana', 'pricing', 'review'
+          ];
           if (triggerWords.some(w => lower.includes(w))) {
             bottleneck = text.replace(/[\r\n]+/g, ' ').trim().slice(0, 160);
           }

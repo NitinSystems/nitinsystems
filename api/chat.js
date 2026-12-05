@@ -59,6 +59,11 @@ Do not repeat the same stack question on every turn.
   3. Append: [SHOW_INTAKE_CARD: {"full_name": "...", "company_name": "...", "industry_type": "...", "current_tech_stack": "...", "operational_bottleneck": "..."}]
   4. Leave any unshared field (especially "full_name" and "company_name") as an empty string "" - never invent placeholders like "Team Member", "User", or "Unknown".
 
+DIRECT CONTACT & SHORT ACKNOWLEDGMENTS:
+- Direct contact requests: If the visitor asks to speak with or contact Nitin Mishra directly (e.g. "Nitin se baat karao", "let me talk to Nitin") without asking for a written systems review, give his direct email (NitinSystems@outlook.com) and LinkedIn (https://www.linkedin.com/in/nitinmishra-me) immediately. Do NOT mention or push the intake card, and do NOT emit [SHOW_INTAKE_CARD].
+- Short acknowledgments: If the visitor replies with just "Okay", "Alright", or "Theek hai" after you already invited workflow details, respond naturally in 1 brief sentence (e.g. "Sounds good - just share your tools or workflow question whenever you're ready.") without repeating the same pitch.
+- Strict card sync: NEVER tell the visitor "intake card below" or "niche diye gaye intake card mein" unless you append [SHOW_INTAKE_CARD: {...}] in that exact same reply.
+
 INPUT DISAMBIGUATION:
 - Never guess an isolated single word ("alpha", "ok", "crm", a single unfamiliar word) is a person's name. Clarify briefly what software or bottleneck they mean.
 
@@ -200,8 +205,8 @@ export default async function handler(req, res) {
 
     const PRIMARY_MODEL = 'gemini-3.5-flash-lite';
     const FALLBACK_MODEL = 'gemini-3.8-flash';
-    const SERVER_DEADLINE_MS = 16000;
-    const PRIMARY_MAX_MS = 10500;
+    const SERVER_DEADLINE_MS = 13000;
+    const PRIMARY_MAX_MS = 8000;
     const MIN_FALLBACK_BUDGET_MS = 4500;
     const RETRYABLE_HTTP_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 
@@ -243,11 +248,10 @@ export default async function handler(req, res) {
           signal: controller.signal
         });
 
-        clearTimeout(timeout);
-        const modelLatencyMs = Date.now() - attemptStart;
-
         if (!response.ok) {
           const errBody = (await response.text().catch(() => '')).slice(0, 300);
+          clearTimeout(timeout);
+          const modelLatencyMs = Date.now() - attemptStart;
           const retryable = RETRYABLE_HTTP_STATUSES.has(response.status);
           console.error('[Nitin Systems Chat Telemetry]', JSON.stringify({
             httpStatus: response.status,
@@ -263,6 +267,8 @@ export default async function handler(req, res) {
         }
 
         const data = await response.json();
+        clearTimeout(timeout);
+        const modelLatencyMs = Date.now() - attemptStart;
         const candidate = data.candidates?.[0] || null;
         const promptBlockReason = data.promptFeedback?.blockReason || null;
         const finishReason = candidate?.finishReason || null;
