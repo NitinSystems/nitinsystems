@@ -189,12 +189,12 @@ const SITE_DATA = {
     },
     {
       id: 'cred-8',
-      title: 'AI Capabilities & Limitations Certification',
-      issuer: 'ACCENTURE',
+      title: 'Airtable Builder Certification',
+      issuer: 'Airtable Academy',
       date: 'Verified Active',
-      image: 'assets/certifications/ai-capabilites-and-limitation.png',
-      badgeCode: 'AI-CAPABILITIES-LIMITATIONS',
-      description: 'System boundaries, model capabilities, prompt failure modes, and edge-case mitigation.'
+      image: 'assets/certifications/airtable-builder-certificate.png',
+      badgeCode: 'AIRTABLE-BUILDER-CERT',
+      description: 'Relational data modeling, linked records, formulas, Interface Designer, and workflow automations.'
     }
   ],
 
