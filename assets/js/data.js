@@ -7,7 +7,7 @@ const SITE_DATA = {
     name: 'Nitin Systems',
     founder: 'Nitin Mishra',
     role: 'Founder & Automation Systems Specialist',
-    email: 'NitinSystems@outlook.com',
+    email: 'nitin@nitinsystems.com',
     status: 'Operational · Solo-Led Business',
     socials: {
       makeAcademy: 'https://www.make.com/en/academy',

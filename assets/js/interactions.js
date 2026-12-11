@@ -578,7 +578,7 @@ async function handleAuditSubmit(e) {
             'Operational Bottleneck: ' + bottleneck + '\n\n' +
             'Submitted at: ' + new Date().toISOString()
           );
-          emailBtn.href = 'mailto:NitinSystems@outlook.com?subject=' + subject + '&body=' + body;
+          emailBtn.href = 'mailto:nitin@nitinsystems.com?subject=' + subject + '&body=' + body;
         }
       }
     }

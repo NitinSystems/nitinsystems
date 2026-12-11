@@ -639,12 +639,12 @@
       if (wantsDirectTalkClient) {
         const directVariants = lang === 'hinglish'
           ? [
-              'Bilkul, aap seedhe Nitin Mishra se connect kar sakte hain. Email karein NitinSystems@outlook.com ya LinkedIn (https://www.linkedin.com/in/nitinmishra-me) par message bhejein.',
-              'Bina kisi form ke Nitin Mishra se baat karne ke liye email karein NitinSystems@outlook.com ya connect karein https://www.linkedin.com/in/nitinmishra-me.'
+              'Bilkul, aap seedhe Nitin Mishra se connect kar sakte hain. Email karein nitin@nitinsystems.com ya LinkedIn (https://www.linkedin.com/in/nitinmishra-me) par message bhejein.',
+              'Bina kisi form ke Nitin Mishra se baat karne ke liye email karein nitin@nitinsystems.com ya connect karein https://www.linkedin.com/in/nitinmishra-me.'
             ]
           : [
-              'You can reach Nitin Mishra directly without filling out a form: email NitinSystems@outlook.com or connect on LinkedIn at https://www.linkedin.com/in/nitinmishra-me.',
-              'No form required to contact Nitin Mishra directly - email NitinSystems@outlook.com or message him at https://www.linkedin.com/in/nitinmishra-me.'
+              'You can reach Nitin Mishra directly without filling out a form: email nitin@nitinsystems.com or connect on LinkedIn at https://www.linkedin.com/in/nitinmishra-me.',
+              'No form required to contact Nitin Mishra directly - email nitin@nitinsystems.com or message him at https://www.linkedin.com/in/nitinmishra-me.'
             ];
         const directNotice = pickClientVariant(directVariants);
         appendBotMessage(directNotice);

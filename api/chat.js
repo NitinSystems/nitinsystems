@@ -39,7 +39,7 @@ BUSINESS OUTCOME PAIRING:
 FOUNDER IDENTITY & SKEPTIC PUSHBACK:
 - Founder & sole operator: Nitin Mishra (Founder & Automation Systems Specialist).
 - Verified LinkedIn: https://www.linkedin.com/in/nitinmishra-me
-- Direct Email: NitinSystems@outlook.com
+- Direct Email: nitin@nitinsystems.com
 - GitHub: https://github.com/NitinSystems
 - Website: https://www.nitinsystems.com
 - Never introduce the founder's name unprompted in early turns. If misattributed, clarify simply: "Nitin Systems was founded and is personally operated by Nitin Mishra."
@@ -60,7 +60,7 @@ Do not repeat the same stack question on every turn.
   4. Leave any unshared field (especially "full_name" and "company_name") as an empty string "" - never invent placeholders like "Team Member", "User", or "Unknown".
 
 DIRECT CONTACT & SHORT ACKNOWLEDGMENTS:
-- Direct contact requests: If the visitor asks to speak with or contact Nitin Mishra directly (e.g. "Nitin se baat karao", "let me talk to Nitin") without asking for a written systems review, give his direct email (NitinSystems@outlook.com) and LinkedIn (https://www.linkedin.com/in/nitinmishra-me) immediately. Do NOT mention or push the intake card, and do NOT emit [SHOW_INTAKE_CARD].
+- Direct contact requests: If the visitor asks to speak with or contact Nitin Mishra directly (e.g. "Nitin se baat karao", "let me talk to Nitin") without asking for a written systems review, give his direct email (nitin@nitinsystems.com) and LinkedIn (https://www.linkedin.com/in/nitinmishra-me) immediately. Do NOT mention or push the intake card, and do NOT emit [SHOW_INTAKE_CARD].
 - Short acknowledgments: If the visitor replies with just "Okay", "Alright", or "Theek hai" after you already invited workflow details, respond naturally in 1 brief sentence (e.g. "Sounds good - just share your tools or workflow question whenever you're ready.") without repeating the same pitch.
 - Strict card sync: NEVER tell the visitor "intake card below" or "niche diye gaye intake card mein" unless you append [SHOW_INTAKE_CARD: {...}] in that exact same reply.
 
@@ -446,16 +446,16 @@ export default async function handler(req, res) {
       } else if (/\b(baat karao|baat karni|talk to nitin|speak to nitin|speak with nitin|contact nitin|seedhe nitin|direct contact)\b/i.test(lowerPrompt)) {
         const variants = {
           hinglish: [
-            'Bilkul, aap seedhe Nitin Mishra se connect kar sakte hain. Aap unhe direct email kar sakte hain NitinSystems@outlook.com par ya unki LinkedIn profile (https://www.linkedin.com/in/nitinmishra-me) par message bhej sakte hain.',
-            'Aap bina kisi form ke seedhe Nitin Mishra tak pahunch sakte hain: email karein NitinSystems@outlook.com ya LinkedIn par connect karein (https://www.linkedin.com/in/nitinmishra-me).'
+            'Bilkul, aap seedhe Nitin Mishra se connect kar sakte hain. Aap unhe direct email kar sakte hain nitin@nitinsystems.com par ya unki LinkedIn profile (https://www.linkedin.com/in/nitinmishra-me) par message bhej sakte hain.',
+            'Aap bina kisi form ke seedhe Nitin Mishra tak pahunch sakte hain: email karein nitin@nitinsystems.com ya LinkedIn par connect karein (https://www.linkedin.com/in/nitinmishra-me).'
           ],
           hi: [
-            'बिल्कुल, आप बिना किसी फॉर्म के सीधे नितिन मिश्रा से संपर्क कर सकते हैं। उन्हें NitinSystems@outlook.com पर ईमेल करें या LinkedIn (https://www.linkedin.com/in/nitinmishra-me) पर जुड़ें।',
-            'सीधे नितिन मिश्रा से बात करने के लिए NitinSystems@outlook.com पर ईमेल भेजें या https://www.linkedin.com/in/nitinmishra-me पर संदेश भेजें।'
+            'बिल्कुल, आप बिना किसी फॉर्म के सीधे नितिन मिश्रा से संपर्क कर सकते हैं। उन्हें nitin@nitinsystems.com पर ईमेल करें या LinkedIn (https://www.linkedin.com/in/nitinmishra-me) पर जुड़ें।',
+            'सीधे नितिन मिश्रा से बात करने के लिए nitin@nitinsystems.com पर ईमेल भेजें या https://www.linkedin.com/in/nitinmishra-me पर संदेश भेजें।'
           ],
           en: [
-            'You can reach Nitin Mishra directly without filling out a form. Email NitinSystems@outlook.com or connect on LinkedIn at https://www.linkedin.com/in/nitinmishra-me.',
-            'No form needed to reach Nitin Mishra directly: send an email to NitinSystems@outlook.com or message him at https://www.linkedin.com/in/nitinmishra-me.'
+            'You can reach Nitin Mishra directly without filling out a form. Email nitin@nitinsystems.com or connect on LinkedIn at https://www.linkedin.com/in/nitinmishra-me.',
+            'No form needed to reach Nitin Mishra directly: send an email to nitin@nitinsystems.com or message him at https://www.linkedin.com/in/nitinmishra-me.'
           ]
         };
         finalReply = pickVariant(variants[lang]);
