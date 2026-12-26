@@ -28,6 +28,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/nav-logo.webp" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/nav-logo.webp" />
   <link rel="shortcut icon" href="assets/logo/nav-logo.webp" />
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#2563EB" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="view-transition" content="same-origin" />
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
@@ -87,6 +90,7 @@
   <link rel="stylesheet" href="assets/css/ai-inbound.css?v=2.5">
 </head>
 <body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
 <header id="navbar" class="animate-hero-nav">
   <div id="navbar-inner">
@@ -193,7 +197,7 @@
 </div>
 <div id="mobile-backdrop" class="mobile-backdrop" onclick="closeMobileMenu()"></div>
 
-<main>
+<main id="main-content">
 
 <section class="section pattern-dots-radial pattern-reactbd-top-radial" style="min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;box-sizing:border-box;padding-top:8rem;padding-bottom:3.5rem;background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FD 40%, #E2EEFC 80%, #D6E8FC 100%);position:relative;">
   <div class="systems-blueprint-grid"></div>
@@ -359,7 +363,7 @@
             </p>
             <ul style="list-style:none;padding:0;margin:0 0 1.25rem 0;font-size:0.8rem;color:var(--ink);display:flex;flex-direction:column;gap:0.4rem;">
               <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>Smart timezone booking, bot protection &amp; auto lead scoring</span></li>
-              <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>2-way Google &amp; Outlook calendar sync + auto Meet / Teams</span></li>
+              <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>2-way Google Calendar sync + auto Google Meet + .ics invites</span></li>
               <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>Visual Kanban pipeline, client reschedule links &amp; project portal</span></li>
             </ul>
           </div>

@@ -124,7 +124,7 @@
     1: 'Node 01 [CAPTURE]: Ingests form & ad submissions in real-time -> Filters out bot spam -> Normalizes contact details into CRM.',
     2: 'Node 02 [VERIFY]: Validates real phone numbers, business email deliverability, and checks 90-day duplicate history.',
     3: 'Node 03 [SYNC]: Patches contact to CRM (HubSpot/GHL) -> Creates deal card -> Tags marketing attribution source.',
-    4: 'Node 04 [BOOKING]: Triggers 2-way Google/Outlook calendar lock -> Dispatches instant reminders -> Confirms booking slot.',
+    4: 'Node 04 [BOOKING]: Triggers 2-way Google Calendar lock -> Dispatches instant reminders -> Confirms booking slot.',
     5: 'Node 05 [ALERT]: Notification alert dispatched to assigned owner with structured lead context.'
   };
 

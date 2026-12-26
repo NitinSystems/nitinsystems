@@ -28,6 +28,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/nav-logo.webp" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/nav-logo.webp" />
   <link rel="shortcut icon" href="assets/logo/nav-logo.webp" />
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#2563EB" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="view-transition" content="same-origin" />
   <!-- Structured Schema Data (JSON-LD) -->
@@ -53,11 +56,87 @@
         "https://github.com/NitinSystems"
       ]
     },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "New Delhi",
+      "addressRegion": "Delhi NCR",
+      "addressCountry": "IN"
+    },
+    "areaServed": [
+      { "@type": "Country", "name": "India" },
+      { "@type": "Country", "name": "United States" },
+      { "@type": "Country", "name": "United Kingdom" },
+      { "@type": "AdministrativeArea", "name": "European Union" }
+    ],
     "serviceType": [
       "B2B Workflow Automation",
       "CRM Pipeline Integration",
       "Lead Ingestion & Deduplication",
       "AI Customer Journey Operations"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What types of businesses do you work with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "I primarily focus on B2B agencies, boutique consultancies and growing service businesses that need better processes for handling enquiries, organising CRM data, managing bookings and automating repetitive operations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What types of systems can you build?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depending on the business requirement, projects can include lead capture, qualification workflows, CRM organisation, duplicate verification, appointment booking, calendar integrations, automated follow-up sequences and selected AI-assisted workflows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which tools and platforms do you work with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "My practical automation work includes GoHighLevel and Make.com, along with tools such as Airtable, HubSpot CRM, Zapier, Google Workspace, webhooks and application integrations. The actual stack depends on the project."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you personally handle the implementation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Nitin Systems is founder-led. I personally handle the project understanding, workflow design, configuration, testing and documentation rather than passing the implementation to an undisclosed junior team."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you work with my existing CRM and applications?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In many cases, yes. The first step is to understand your existing applications, their integration capabilities and the operational requirements. I recommend changing tools only when there is a clear reason."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide documentation and handoff?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The delivery process includes appropriate workflow documentation and an explanation of how the implemented system works. The exact documentation and handoff scope is agreed according to the project."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does a project begin?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start by sharing the operational problem, the tools you currently use and what you want to improve. I review the requirements and discuss whether the work is suitable for Nitin Systems before defining the project scope."
+        }
+      }
     ]
   }
   </script>
@@ -126,6 +205,7 @@
 </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
 <div id="scroll-progress-bar" aria-hidden="true"></div>
 
 <header id="navbar" class="animate-hero-nav">
@@ -233,7 +313,7 @@
 </div>
 <div id="mobile-backdrop" class="mobile-backdrop" onclick="closeMobileMenu()"></div>
 
-<main>
+<main id="main-content">
 
 <section id="hero" class="section pattern-dots-radial" style="padding-top:8rem; padding-bottom: 3.5rem; background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FD 40%, #E2EEFC 80%, #D6E8FC 100%);">
   <div class="ambient-glow animate-hero-glow"></div>
@@ -789,7 +869,7 @@
             <p style="font-size:0.84rem;color:var(--ink-soft);line-height:1.6;margin-bottom:1rem;">Full-stack booking, qualification, and client portal built for call-driven B2B teams.</p>
             <ul style="list-style:none;padding:0;margin:0 0 1.25rem 0;font-size:0.8rem;color:var(--ink);display:flex;flex-direction:column;gap:0.4rem;">
               <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>Smart timezone booking, bot protection &amp; auto lead scoring</span></li>
-              <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>2-way Google &amp; Outlook calendar sync + auto Meet / Teams</span></li>
+              <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>2-way Google Calendar sync + auto Google Meet + .ics invites</span></li>
               <li style="display:flex;align-items:flex-start;gap:0.45rem;"><span style="color:#10B981;font-weight:700;">✓</span><span>Visual Kanban pipeline, client reschedule links &amp; project portal</span></li>
             </ul>
           </div>

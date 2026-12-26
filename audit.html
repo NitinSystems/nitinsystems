@@ -11,23 +11,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Discuss a Project | Nitin Systems</title>
-  <meta name="description" content="Discuss your business workflow, CRM, or custom application requirements directly with Nitin Mishra. Submit a project scope or schedule an architecture consultation." />
+  <meta name="description" content="Discuss your workflow, CRM, or automation requirements directly with Nitin Mishra. Submit a project scope for a direct reply within 24 hours." />
   <meta name="author" content="Nitin Mishra" />
   <meta name="robots" content="index, follow" />
   <!-- Open Graph & Social Cards -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Discuss a Project | Nitin Systems" />
-  <meta property="og:description" content="Discuss your business workflow, CRM, or custom application requirements directly with Nitin Mishra. Submit a project scope or schedule an architecture consultation." />
+  <meta property="og:description" content="Discuss your workflow, CRM, or automation requirements directly with Nitin Mishra. Submit a project scope for a direct reply within 24 hours." />
   <meta property="og:url" content="https://www.nitinsystems.com/audit" />
   <meta property="og:image" content="https://www.nitinsystems.com/assets/images/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Discuss a Project | Nitin Systems" />
-  <meta name="twitter:description" content="Discuss your business workflow, CRM, or custom application requirements directly with Nitin Mishra. Submit a project scope or schedule an architecture consultation." />
+  <meta name="twitter:description" content="Discuss your workflow, CRM, or automation requirements directly with Nitin Mishra. Submit a project scope for a direct reply within 24 hours." />
   <meta name="twitter:image" content="https://www.nitinsystems.com/assets/images/og-preview.png" />
   <link rel="canonical" href="https://www.nitinsystems.com/audit" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/nav-logo.webp" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/nav-logo.webp" />
   <link rel="shortcut icon" href="assets/logo/nav-logo.webp" />
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#2563EB" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="view-transition" content="same-origin" />
   <!-- Structured Schema Data (JSON-LD) -->
@@ -48,9 +51,6 @@
   </script>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/lora.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preconnect" href="https://app.cal.com" crossorigin />
-  <link rel="dns-prefetch" href="https://app.cal.com" />
-  <link rel="preload" href="https://app.cal.com/embed/embed.js" as="script" />
   <link rel="stylesheet" href="assets/css/fonts.css" />
   <link rel="stylesheet" href="assets/css/style.css?v=1.4" />
   <link rel="stylesheet" href="assets/css/ai-inbound.css?v=2.5" />
@@ -100,6 +100,7 @@
 </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
   <div id="scroll-progress-bar" aria-hidden="true"></div>
 <header id="navbar" class="animate-hero-nav">
   <div id="navbar-inner">
@@ -206,7 +207,7 @@
 </div>
 <div id="mobile-backdrop" class="mobile-backdrop" onclick="closeMobileMenu()"></div>
 
-<main>
+<main id="main-content">
 <!-- UNIFIED COMPACT ABOVE-THE-FOLD STAGE -->
 <section class="section bg-pattern-grid-light" style="padding-top:7.25rem;padding-bottom:3.5rem;background:linear-gradient(180deg, #EAF3FC 0%, #FFFFFF 100%);position:relative;">
   <div class="ambient-glow animate-hero-glow"></div>
@@ -301,7 +302,7 @@
           </div>
           <div class="form-field">
             <label for="audit-email" class="form-label" style="font-size:0.76rem;font-weight:600;">Work Email *</label>
-            <input type="email" id="audit-email" name="work_email" aria-label="Work Email" required placeholder="alex@company.com" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;" />
+            <input type="email" id="audit-email" name="work_email" inputmode="email" spellcheck="false" aria-label="Work Email" required placeholder="alex@company.com" class="form-input" style="padding:0.65rem 0.85rem;font-size:0.84rem;border:1px solid var(--line);border-radius:6px;" />
           </div>
         </div>
 
@@ -337,6 +338,7 @@
         </button>
 
         <div style="font-size:0.71rem;color:var(--ink-muted);text-align:center;line-height:1.5;">By submitting this form, you agree to our <a href="/privacy" style="color:var(--cobalt);text-decoration:underline;">Privacy Policy</a> and <a href="/terms" style="color:var(--cobalt);text-decoration:underline;">Terms of Service</a>.</div>
+        <div style="font-size:0.7rem;color:var(--ink-muted);text-align:center;line-height:1.5;">Data Notice: We collect only the contact and workflow details above to review and respond to your inquiry (never sold or used for ad retargeting). Request access, correction, or deletion anytime at <a href="mailto:hello@nitinsystems.com" style="color:var(--cobalt);text-decoration:underline;">hello@nitinsystems.com</a>.</div>
 
         <div style="font-size:0.72rem;color:var(--ink-soft);text-align:center;display:flex;align-items:center;justify-content:center;gap:0.4rem;flex-wrap:wrap;">
           <span>Direct system review by Nitin Mishra</span>
@@ -351,7 +353,7 @@
           <span>This intake engine runs on our internal Lead Ingestion &amp; Webhook Architecture: featuring input validation, duplicate checks, and automated notification dispatch to Nitin Mishra.</span>
         </div>
 
-        <div id="audit-fallback-card" style="display:none;margin-top:1rem;padding:1rem;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:8px;text-align:center;">
+        <div id="audit-fallback-card" role="alert" aria-live="polite" style="display:none;margin-top:1rem;padding:1rem;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:8px;text-align:center;">
           <div style="font-weight:700;color:#991B1B;font-size:0.85rem;margin-bottom:0.35rem;">Webhook Dispatch Delayed</div>
           <p style="font-size:0.78rem;color:#7F1D1D;line-height:1.5;margin-bottom:0.75rem;">Your connection to the automation webhook timed out, but we safely preserved your project details.</p>
           <a id="audit-fallback-email-btn" href="mailto:nitin@nitinsystems.com" class="btn btn-primary" style="font-size:0.8rem;padding:0.5rem 1rem;background:#DC2626;border-color:#DC2626;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;">
